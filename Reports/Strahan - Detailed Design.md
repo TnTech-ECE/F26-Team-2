@@ -205,6 +205,7 @@ To prevent cellular switching noise, earth ground loops, and substation Ground P
 # **Schematic / PCB / Flowchart / LTSpice?**
 
 ## Schematic
+The photos attached below is are rough schematics and designs of the PCB layout for the PMCS showing power rails connected to DAQ (Front-End) and nRF9151-DK. A table is provided to name components used and their function in the process. 
 ![PMCS schematic](Schematic.png)
 
 | Component | Schematic Symbol | Function |
@@ -231,6 +232,9 @@ To prevent cellular switching noise, earth ground loops, and substation Ground P
 
 ## 3-D PCB
 ![PMCS 3-D PCB rendering](3-D%20PCB.png)
+
+## Flowchart
+![PMCS Flowchart](Flowchart.png)
 
 #**BOM**
 
