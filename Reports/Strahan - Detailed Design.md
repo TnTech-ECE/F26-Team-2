@@ -202,7 +202,16 @@ To prevent cellular switching noise, earth ground loops, and substation Ground P
 
 ---
 
+# **Schematic / PCB / Flowchart / LTSpice?**
 
+## Schematic
+![PMCS schematic](Schematic.png)
+
+## PCB Layout
+![PMCS 2D PCB layout](PCB.png)
+
+## 3-D PCB
+![PMCS 3-D PCB rendering](3-D%20PCB.png)
 
 #**BOM**
 
