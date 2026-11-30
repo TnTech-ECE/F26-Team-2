@@ -207,6 +207,25 @@ To prevent cellular switching noise, earth ground loops, and substation Ground P
 ## Schematic
 ![PMCS schematic](Schematic.png)
 
+| Component | Schematic Symbol | Function |
+| --- | --- | --- |
+| Phoenix MKDS 1,5/2-5.08 Screw Terminal | J1 | +5 V primary power input (5V_IN_TERM) |
+| 1×2 Pin Header (2.54 mm, Vertical) | J2, J3, J5 | Rail isolation / current-measurement jumpers (JP1_5V_DIG, JP2_3V3_ANA, JP3_2V5_ANA) | 
+| 1×8 Pin Header (2.54 mm, Vertical) | J4 | Isolated analog power & SPI (DAQ_AFE) | 
+| 2×10 Pin Header (2.54 mm, Vertical) | J6 | Digital power, VBAT_MON, & SPI (nRF9151_DK) | 
+| SMBJ6.0A TVS Diode (SMB / DO-214AA) | D1 | Input surge & overvoltage clamping on +5V_IN |
+| RECOM RO-0505S / H Isolated DC-DC (1 W, SIP4) | PS2 | 5 V to 5 V galvanic power isolation (2 kV barrier) | 
+| Analog Devices ADuM141E1BRWZ (SOIC-16W) | U2 | 4-channel digital isolator for SPI across isolation moat | 
+| Analog Devices LT3042EMSE#PBF (MSOP-10-EP) | U3, U4 | Ultra-low-noise 200 mA LDOs (U3: 2.5 V, U4: 3.3 V) | 
+| 600 Ω @ 100 MHz Ferrite Bead (0805) | FB1 | High-frequency switching noise suppression (Pi-filter) | 
+| 47 µF Electrolytic Capacitor (Radial, 6.3 mm) | C1 | Bulk input energy storage & ripple damping | 
+| 10 µF Ceramic Capacitor (0805) | C3, C4, C14 | DC-DC input decoupling (C14) & Pi-filter (C4, C3) |
+| 4.7 µF Ceramic Capacitor (0805) | C5, C6, C7, C8, C9, C10 | LT3042 input, SET noise bypass, & output decoupling | 
+| 0.1 µF Ceramic Capacitor (0805) | C2, C11, C12, C13 | High-frequency decoupling (+5V_IN, VBAT_MON, U2 VDD1/VDD2) | 
+| 100 kΩ Resistor (0805) | R1, R2 | 1:1 voltage divider for VBAT_MON ADC sensing |
+| 25 kΩ Resistor (0805) | R3 | U3 SET pin programming resistor (2.5 V output) | 
+| 33 kΩ Resistor (0805) | R4 | U4 SET pin resistor (3.3 V output) | 
+
 ## PCB Layout
 ![PMCS 2D PCB layout](PCB.png)
 
