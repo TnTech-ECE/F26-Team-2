@@ -236,10 +236,47 @@ The photos attached below is are rough schematics and designs of the PCB layout 
 ## Flowchart
 ![PMCS Flowchart](Flowchart.png)
 
-#**BOM**
+# **BOM**
 
 ---
 
+## Bill of Materials
+
+Below is the complete Bill of Materials for the Power Management and Conditioning Subsystem (PMCS), split between. Prices reflect single-unit pre-tax distributor pricing; post-tax totals should include Tennessee combined sales tax (9.75% in Putnam County) and exclude shipping.
+
+**BOM: Material Specifications**
+
+| Component | RefDes | Total Cost (US$) | Qty | Manufacturer | Part No. | Distributor | Distributor Part No. |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Main (Off-Board) Components** | | | | | | | |
+| 6W 6V Monocrystalline Solar Panel | — | 59.00 | 1 | Voltaic Systems | P106-S | Voltaic Systems / Allelco | P106-S |
+| V75 Always-On Battery (20,100 mAh / 72 Wh) | — |  | 1 | Voltaic Systems | V75 | Voltaic Systems | V75 |
+| Inline ATO Blade Fuse Holder (w/ 1.5A Fuse) | — | 5.99 | 1 | Littelfuse | 0FHA0001XP | Advance Auto Parts / DigiKey | 0FHA0001XP |
+| Master Power Toggle Switch (SPST, ≥3A) | — |  | 1 |  |  | DigiKey / Amazon |  |
+| USB-A to Bare-Lead 5V Power Cable (18–20 AWG) | — |  | 1 | TBD | TBD | Amazon / DigiKey |  |
+| 20 AWG Stranded PTFE Wire (Red / 5V Power Run) | — | 87.69 | 1 pk (25×9") | Remington Industries | CS20PTFESTRRED-9-25 | Zoro | CS20PTFESTRRED-9-25 |
+| 24 AWG Stranded Wire (White / Header & SPI Leads) | — | 7.71 | 1 spool (25') | NTE Electronics | WH24-09-25 | Eio.com | WH24-09-25 |
+| Heat-Shrink Tubing Assortment (160-Pc Kit) | — | 16.12 | 1 kit | Dorman | 87500 | Advance Auto Parts | 87500 |
+| Custom 2-Layer PMCS PCB (94 mm × 48 mm) | — |  | 1 lot (5) | Custom | TC_GFI_PMCS Rev 1.0 | JLCPCB / PCBWay |  |
+| **PMCS PCB Components** | | | | | | | |
+| 1W 5V-to-5V Isolated DC-DC Converter (SIP4) | PS2 | 7.41 | 1 | RECOM Power | RO-0505S | DigiKey | 945-1220-ND |
+| 4-Ch Digital Isolator, 3.75 kVrms (SOIC-16W) | U2 | 5.07 | 1 | Analog Devices | ADUM141E1BRWZ | DigiKey | 505-ADUM141E1BRWZ-ND |
+| 200 mA Ultra-Low-Noise LDO (MSOP-10-EP) | U3, U4 | 16.50 | 2 | Analog Devices | LT3042EMSE#PBF | DigiKey | 505-LT3042EMSE#PBF-ND |
+| 6.0V Unidirectional TVS Diode (SMB / DO-214AA) | D1 | 0.50 | 1 | Littelfuse | SMBJ6.0A | DigiKey | SMBJ6.0ALFCT-ND |
+| 2-Pos Screw Terminal Block, 5.08 mm Pitch | J1 | TBD | 1 | Phoenix Contact | 1715721 (MKDS 1,5/2-5,08) | DigiKey | 277-1247-ND |
+| 1×2 Vertical Pin Header, 2.54 mm Pitch | J2, J3, J5 |  | 3 | Wurth / Amphenol | 2.54 mm 1×2 Header | DigiKey |  |
+| 2.54 mm Shunt Jumpers (for JP1, JP2, JP3) | — |  | 3 | Amphenol / Sullins | 2.54 mm Shunt | DigiKey |  |
+| 1×8 Vertical Pin Header, 2.54 mm Pitch | J4 |  | 1 | Wurth / Amphenol | 2.54 mm 1×8 Header | DigiKey |  |
+| 2×10 Vertical Pin Header, 2.54 mm Pitch | J6 |  | 1 | Wurth / Amphenol | 2.54 mm 2×10 Header | DigiKey |  |
+| Ferrite Bead, 600 Ω @ 100 MHz (0805) | FB1 |  | 1 | Murata / Wurth | BLM21PG601SN1D (or equiv.) | DigiKey |  |
+| 47 µF Electrolytic Capacitor (Radial, 6.3 mm, P2.50 mm) | C1 |  | 1 | Nichicon / Panasonic | 47 µF ≥16V Radial | DigiKey |  |
+| 10 µF Ceramic Capacitor (0805, X7R/X5R, ≥10V) | C3, C4, C14 | | 3 | TDK / Murata | 10 µF 0805 MLCC | DigiKey |  |
+| 4.7 µF Ceramic Capacitor (0805, X7R/X5R, ≥10V) | C5–C10 |  | 6 | TDK / Murata | 4.7 µF 0805 MLCC | DigiKey |  |
+| 0.1 µF Ceramic Capacitor (0805, X7R, ≥16V) | C2, C11–C13 |  | 4 | Kyocera AVX / YAGEO | 0.1 µF 0805 MLCC | DigiKey |  |
+| 100 kΩ Thick-Film Resistor (0805, ±1%) | R1, R2 |  | 2 | YAGEO / Vishay | 100 kΩ 0805 1% | DigiKey |  |
+| 25 kΩ Precision Resistor (0805, ±0.1% or 1%) | R3 |  | 1 | YAGEO / Susumu | 25 kΩ (or 24.9 kΩ) 0805 | DigiKey |  |
+| 33 kΩ Precision Resistor (0805, ±0.1% or 1%) | R4 |  | 1 | YAGEO / Vishay | 33 kΩ (or 33.2 kΩ) 0805 | DigiKey |  |
+| **Total [Main]** | | | | | **Total [Main + PCB]** |  | |
 
 
 # **Analysis:**
