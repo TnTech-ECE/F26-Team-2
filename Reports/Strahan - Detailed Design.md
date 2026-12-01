@@ -245,38 +245,37 @@ The photos attached below is are rough schematics and designs of the PCB layout 
 Below is the complete Bill of Materials for the Power Management and Conditioning Subsystem (PMCS), split between. Prices reflect single-unit pre-tax distributor pricing; post-tax totals should include Tennessee combined sales tax (9.75% in Putnam County) and exclude shipping.
 
 **BOM: Material Specifications**
-
-| Component | RefDes | Total Cost (US$) | Qty | Manufacturer | Part No. | Distributor | Distributor Part No. |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **Main (Off-Board) Components** | | | | | | | |
-| 6W 6V Monocrystalline Solar Panel | — | 59.00 | 1 | Voltaic Systems | P106-S | Voltaic Systems / Allelco | P106-S |
-| V75 Always-On Battery (20,100 mAh / 72 Wh) | — |  | 1 | Voltaic Systems | V75 | Voltaic Systems | V75 |
-| Inline ATO Blade Fuse Holder (w/ 1.5A Fuse) | — | 5.99 | 1 | Littelfuse | 0FHA0001XP | Advance Auto Parts / DigiKey | 0FHA0001XP |
-| Master Power Toggle Switch (SPST, ≥3A) | — |  | 1 |  |  | DigiKey / Amazon |  |
-| USB-A to Bare-Lead 5V Power Cable (18–20 AWG) | — |  | 1 | TBD | TBD | Amazon / DigiKey |  |
-| 20 AWG Stranded PTFE Wire (Red / 5V Power Run) | — | 87.69 | 1 pk (25×9") | Remington Industries | CS20PTFESTRRED-9-25 | Zoro | CS20PTFESTRRED-9-25 |
-| 24 AWG Stranded Wire (White / Header & SPI Leads) | — | 7.71 | 1 spool (25') | NTE Electronics | WH24-09-25 | Eio.com | WH24-09-25 |
-| Heat-Shrink Tubing Assortment (160-Pc Kit) | — | 16.12 | 1 kit | Dorman | 87500 | Advance Auto Parts | 87500 |
-| Custom 2-Layer PMCS PCB (94 mm × 48 mm) | — |  | 1 lot (5) | Custom | TC_GFI_PMCS Rev 1.0 | JLCPCB / PCBWay |  |
-| **PMCS PCB Components** | | | | | | | |
-| 1W 5V-to-5V Isolated DC-DC Converter (SIP4) | PS2 | 7.41 | 1 | RECOM Power | RO-0505S | DigiKey | 945-1220-ND |
-| 4-Ch Digital Isolator, 3.75 kVrms (SOIC-16W) | U2 | 5.07 | 1 | Analog Devices | ADUM141E1BRWZ | DigiKey | 505-ADUM141E1BRWZ-ND |
-| 200 mA Ultra-Low-Noise LDO (MSOP-10-EP) | U3, U4 | 16.50 | 2 | Analog Devices | LT3042EMSE#PBF | DigiKey | 505-LT3042EMSE#PBF-ND |
-| 6.0V Unidirectional TVS Diode (SMB / DO-214AA) | D1 | 0.50 | 1 | Littelfuse | SMBJ6.0A | DigiKey | SMBJ6.0ALFCT-ND |
-| 2-Pos Screw Terminal Block, 5.08 mm Pitch | J1 | TBD | 1 | Phoenix Contact | 1715721 (MKDS 1,5/2-5,08) | DigiKey | 277-1247-ND |
-| 1×2 Vertical Pin Header, 2.54 mm Pitch | J2, J3, J5 |  | 3 | Wurth / Amphenol | 2.54 mm 1×2 Header | DigiKey |  |
-| 2.54 mm Shunt Jumpers (for JP1, JP2, JP3) | — |  | 3 | Amphenol / Sullins | 2.54 mm Shunt | DigiKey |  |
-| 1×8 Vertical Pin Header, 2.54 mm Pitch | J4 |  | 1 | Wurth / Amphenol | 2.54 mm 1×8 Header | DigiKey |  |
-| 2×10 Vertical Pin Header, 2.54 mm Pitch | J6 |  | 1 | Wurth / Amphenol | 2.54 mm 2×10 Header | DigiKey |  |
-| Ferrite Bead, 600 Ω @ 100 MHz (0805) | FB1 |  | 1 | Murata / Wurth | BLM21PG601SN1D (or equiv.) | DigiKey |  |
-| 47 µF Electrolytic Capacitor (Radial, 6.3 mm, P2.50 mm) | C1 |  | 1 | Nichicon / Panasonic | 47 µF ≥16V Radial | DigiKey |  |
-| 10 µF Ceramic Capacitor (0805, X7R/X5R, ≥10V) | C3, C4, C14 | | 3 | TDK / Murata | 10 µF 0805 MLCC | DigiKey |  |
-| 4.7 µF Ceramic Capacitor (0805, X7R/X5R, ≥10V) | C5–C10 |  | 6 | TDK / Murata | 4.7 µF 0805 MLCC | DigiKey |  |
-| 0.1 µF Ceramic Capacitor (0805, X7R, ≥16V) | C2, C11–C13 |  | 4 | Kyocera AVX / YAGEO | 0.1 µF 0805 MLCC | DigiKey |  |
-| 100 kΩ Thick-Film Resistor (0805, ±1%) | R1, R2 |  | 2 | YAGEO / Vishay | 100 kΩ 0805 1% | DigiKey |  |
-| 25 kΩ Precision Resistor (0805, ±0.1% or 1%) | R3 |  | 1 | YAGEO / Susumu | 25 kΩ (or 24.9 kΩ) 0805 | DigiKey |  |
-| 33 kΩ Precision Resistor (0805, ±0.1% or 1%) | R4 |  | 1 | YAGEO / Vishay | 33 kΩ (or 33.2 kΩ) 0805 | DigiKey |  |
-| **Total [Main]** | | | | | **Total [Main + PCB]** |  | |
+| Component | RefDes | Total Cost (US$) | Qty | Manufacturer | Part No. | Distributor | Distributor Part No. | Purchase URL |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Main (Off-Board) Components** | | | | | | | | |
+| 10W 6V Monocrystalline Solar Panel | — | 65.00 | 1 | Voltaic Systems | P110 | Amazon / Voltaic Systems | P110 | https://www.amazon.com/dp/B085W9KCZ8 |
+| V75 Always-On Battery (20,100 mAh / 72 Wh) | — | 89.00 | 1 | Voltaic Systems | V75 | Voltaic Systems | V75 | https://voltaicsystems.com/v75 |
+| Inline ATO Blade Fuse Holder (18 AWG) | — | 4.79 | 1 | ecocstm | Inline Fuse Holder 12V, 18 AWG | Amazon | B0D9JL5CFQ | https://www.amazon.com/dp/B0D9JL5CFQ |
+| 2A Fast-Acting ATO Blade Fuse (32V DC) | — | 0.44 | 1 | Littelfuse | 0287002.PXCN | DigiKey | 0287002.PXCN | https://www.digikey.com/en/products/detail/littelfuse-inc/0287002-PXCN/3102552 |
+| Master Power Toggle Switch (SPST, ON-OFF, Panel Mount) | — | 2.96 | 1 | NKK Switches | M2011SD1W01 | DigiKey | 360-M2011SD1W01-ND | https://www.digikey.com/en/products/detail/nkk-switches/M2011SD1W01/27520632 |
+| USB-A to Bare-Lead 5V Power Cable (18–20 AWG) | — | 6.99 | 1 | HCFeng | HF-USBP-0002 | Amazon | B0CHVM39WL | https://www.amazon.com/dp/B0CHVM39WL |
+| 20 AWG Stranded UL1007 Wire (Red, 25 ft Spool / 5V Run) | — | 14.04 | 1 spool (25') | Remington Industries | 20UL1007STRRED25 | DigiKey | 2328-20UL1007STRRED25-ND | https://www.digikey.com/en/products/detail/remington-industries/20UL1007STRBLA25/11612933 |
+| 24 AWG Stranded UL1007 Wire (White, 25 ft Spool / Header & SPI) | — | 15.01 | 1 spool (25') | Remington Industries | 24UL1007STRWHI25 | DigiKey | 2328-24UL1007STRWHI25-ND | https://www.digikey.com/en/products/detail/remington-industries/24UL1007STRWHI25/11615093 |
+| Heat-Shrink Tubing (3/8" × 4 ft, Dual-Wall Black) | — | 3.22 | 1 stick (4') | Adam Tech | HST-A-095-BK-4-SR31 | DigiKey | 2057-HST-A-095-BK-4-SR31-ND | https://www.digikey.com/en/products/detail/adam-tech/HST-A-095-BK-4-SR31/16687775 |
+| **PMCS PCB Components** | | | | | | | | |
+| 1W 5V-to-5V Isolated DC-DC Converter (SIP4, 3kVDC) | PS2 | 8.97 | 1 | RECOM Power | ROM-0505S | DigiKey | 945-1945-5-ND | https://www.digikey.com/en/products/detail/recom-power/ROM-0505S/2256410 |
+| 4-Ch Digital Isolator, 3.75 kVrms (SOIC-16W) | U2 | 5.07 | 1 | Analog Devices | ADUM141E1BRWZ | DigiKey | 505-ADUM141E1BRWZ-ND | https://www.digikey.com/en/products/detail/analog-devices-inc/ADUM141E1BRWZ/5583197 |
+| 200 mA Ultra-Low-Noise LDO (MSOP-10-EP) | U3, U4 | 16.50 | 2 | Analog Devices | LT3042EMSE#PBF | DigiKey | 505-LT3042EMSE#PBF-ND | https://www.digikey.com/en/products/detail/analog-devices-inc/LT3042EMSE-PBF/5231262 |
+| 6.0V Unidirectional TVS Diode (SMB / DO-214AA) | D1 | 0.50 | 1 | Littelfuse | SMBJ6.0A | DigiKey | SMBJ6.0ALFCT-ND | https://www.digikey.com/en/products/detail/littelfuse-inc/SMBJ6-0A/285954 |
+| 2-Pos Screw Terminal Block, 5.08 mm Pitch | J1 | 1.16 | 1 | Phoenix Contact | 1715721 (MKDS 1,5/2-5,08) | DigiKey | 277-1247-ND | https://www.digikey.com/en/products/detail/phoenix-contact/1715721/260631 |
+| 1×2 Vertical Pin Header, 2.54 mm Pitch | J2, J3, J5 | 0.75 | 3 | Sullins Connector Solutions | PBC02SAAN | DigiKey | S1011E-02-ND | https://www.digikey.com/en/products/detail/sullins-connector-solutions/PBC02SAAN/859623 |
+| 2.54 mm Shunt Jumpers (for JP1, JP2, JP3) | — | 0.30 | 3 | Sullins Connector Solutions | SPC02SYAN | DigiKey | S9001-ND | https://www.digikey.com/en/products/detail/sullins-connector-solutions/SPC02SYAN/76375 |
+| 1×8 Vertical Pin Header, 2.54 mm Pitch | J4 | 0.75 | 1 | Sullins Connector Solutions | PBC08SAAN | DigiKey | S1011E-08-ND | https://www.digikey.com/en/products/detail/sullins-connector-solutions/PBC08SAAN/859629 |
+| 2×10 Vertical Pin Header, 2.54 mm Pitch | J6 | 1.65 | 1 | Sullins Connector Solutions | PBC10DAAN | DigiKey | S2011E-10-ND | https://www.digikey.com/en/products/detail/sullins-connector-solutions/PBC10DAAN/861068 |
+| Ferrite Bead, 600 Ω @ 100 MHz (0805) | FB1 | 0.53 | 1 | Murata | BLM21SP601SH1D | DigiKey | 490-18588-1-ND | https://www.digikey.com/en/products/detail/murata-electronics/BLM21SP601SH1D/10135379 |
+| 47 µF Electrolytic Capacitor (Radial, 6.3 mm, P2.50 mm) | C1 | 0.31 | 1 | Panasonic | ECE-A1EKA470 | DigiKey | P834-ND | https://www.digikey.com/en/products/detail/panasonic-industry/ECE-A1EKA470/44760 |
+| 10 µF Ceramic Capacitor (0805, X7R, 16V, ±10%) | C3, C4, C14 | 1.44 | 3 | NIC Components | NMC0805X7R106K16TRPLPF | DigiKey | 4988-NMC0805X7R106K16TRPLPFCT-ND | https://www.digikey.com/en/products/detail/nic-components-corp/NMC0805X7R106K16TRPLPF/18895907 |
+| 4.7 µF Ceramic Capacitor (0805, X7R, 16V, ±10%) | C5–C10 | 1.80 | 6 | TDK | C2012X7R1C475K125AB | DigiKey | 445-6859-1-ND | https://www.digikey.com/en/products/detail/tdk/C2012X7R1C475K125AB/2619200 |
+| 0.1 µF Ceramic Capacitor (0805, X7R, 50V, ±10%) | C2, C11–C13 | 0.72 | 4 | YAGEO | CC0805KRX7R9BB104 | DigiKey | 311-1140-1-ND | https://www.digikey.com/en/products/detail/yageo/CC0805KRX7R9BB104/302874 |
+| 100 kΩ Thick-Film Resistor (0805, ±1%, 1/8W) | R1, R2 | 0.20 | 2 | YAGEO | RC0805FR-07100KL | DigiKey | 311-100KCRCT-ND | https://www.digikey.com/en/products/detail/yageo/RC0805FR-07100KL/727544 |
+| 25 kΩ Thin-Film Precision Resistor (0805, ±0.1%, 25ppm) | R3 | 0.30 | 1 | TE Connectivity | CPF0805B25KE1 | DigiKey | A105570CT-ND | https://www.digikey.com/en/products/detail/te-connectivity-passive-product/CPF0805B25KE1/2385271 |
+| 33 kΩ Thin-Film Precision Resistor (0805, ±0.1%, 25ppm) | R4 | 0.29 | 1 | TE Connectivity | CPF-A-0805B33KE | DigiKey | 1712-CPF-A-0805B33KECT-ND | https://www.digikey.com/en/products/detail/te-connectivity-passive-product/CPF-A-0805B33KE/5583896 |
+| **Total [Main]** | | **$201.45** | | | **Total [Main + PCB]** | **$242.69** | *(Excludes shipping/tax)* | |
 
 
 # **Analysis:**
@@ -375,3 +374,7 @@ Using the Voltaic V75 usable capacity E_batt = 72.36 Wh × 0.85 = 61.5 Wh and da
 | **SR-05 (Transients)** | < 5% (250 mV) sag on load steps | 128 mV (2.56%) sag with 47 µF bulk cap | **Pass** |
 | **SR-06 / TCS-PS2 (Safety/Surge)** | IEC 62133, UN 38.3, NEC, IEEE C62.41 | Certified V75 + 1.5 A fuse + SMBJ6.0A (V_C = 10.3 V) | **Pass** |
 | **TCS-WS2 (Thermal)** | -30 °C to +41 °C | PCB T_J ≤ 52.5 °C at 50 °C box; V75 cuts off at -15 °C | **Conditional*** |
+
+# **References**
+---
+
