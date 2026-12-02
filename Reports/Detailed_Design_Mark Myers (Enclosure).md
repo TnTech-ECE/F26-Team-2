@@ -60,7 +60,22 @@ Additionally, the enclosure will accommodate external antenna connections throug
 ![NEMA Enclosure BOM Callouts](./NEMA%20Enclosure%20BOM%20Callouts.png)
 
 **BOM:**
- 
+ ## Bill of Materials (BOM)
+
+| Item | Manufacturer | Part Number | Distributor | Distributor Part Number | Quantity | Price | URL |
+| --- | --- | --- | --- | --- | ---: | ---: | --- |
+| Enclosure (ENC) | Polycase | ZQ-161407-94 | Polycase | ZQ-161407-94 | 1 | $100.61 | [Link](https://www.polycase.com/zq-161407#ZQ-161407-94) |
+| Cable Glands (CGS) | Polycase | CG-30-00 | Polycase | CG-30-00 | 2 | $4.22 | [Link](https://www.polycase.com/cg3-cable-glands) |
+| Internal Mounting Plate | Polycase | ZX-1614K-01 | Polycase | ZX-1614K-01 | 1 | $29.51 | [Link](https://www.polycase.com/zx-1614k) |
+| DIN Rail | Polycase | DR-62 | Polycase | DR-62 | 1 | $12.42 | [Link](https://www.polycase.com/dr-62) |
+| Mounting Screws | Polycase | SCREWS-013-100 | Polycase | SCREWS-013-100 | 1 (100 pack) | $4.75 | [Link](https://www.polycase.com/screws-013-100) |
+| Screws for Inserts | Polycase | SCREWS-011-100 | Polycase | SCREWS-011-100 | 1 (100 pack) | $4.22 | [Link](https://www.polycase.com/screws-011-100) |
+| PCB Standoffs | Polycase | MB-01-20 | Polycase | MB-01-20 | 1 (20 pack) | $18.99 | [Link](https://www.polycase.com/mb-01-20) |
+| Water Testing Strips | Indigo Instruments | 33813-WS8 | Indigo Instruments | 33813-WS8 | 10 | $28.00 | [Link](https://www.indigoinstruments.com/test_strips/leak_detection/water-leak-indicator-test-sheet-33813-cr8.html) |
+| UniBit | MAX-CRAFT | TBD | Amazon | STD-G | 1 | $26.99 | TBD |
+| Additional Standoffs | HELIFOUNER | TBD | Amazon | Brass Spacer M2 240 | 1 | $12.96 | TBD |
+| SMA Bulkhead Connector | Amphenol/SV Microwave | 2991-6002 | Mouser | 523-2991-6002 | 1 | $70.62 | [Link](https://www.mouser.com/en/ProductDetail/Amphenol-SV-Microwave/2991-6002) |
+| **Total** | | | | | | **$313.29** | |
 **Analysis:**
 
 The proposed weatherproofing subsystem has been designed to meet the environmental, mechanical, operational, and economic constraints established by Seal Team 2. The selection of the ZQ-161407 polycarbonate enclosure provides the foundation for a reliable weatherproofing solution due to its NEMA Type 6P/IP68 rating, available interior space, and affordability. By incorporating sealed electrical connections, DIN-rail mounting, and accessible external controls, the proposed design aims to protect the internal electronics while maintaining the intend purpose of the TC-GFI to measure electronic signals in the ground. 
