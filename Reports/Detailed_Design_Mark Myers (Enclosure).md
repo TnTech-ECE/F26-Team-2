@@ -72,9 +72,9 @@ Additionally, the enclosure will accommodate external antenna connections throug
 | Screws for Inserts | Polycase | SCREWS-011-100 | Polycase | SCREWS-011-100 | 1 (100 pack) | $4.22 | [Link](https://www.polycase.com/screws-011-100) |
 | PCB Standoffs | Polycase | MB-01-20 | Polycase | MB-01-20 | 1 (20 pack) | $18.99 | [Link](https://www.polycase.com/mb-01-20) |
 | Water Testing Strips | Indigo Instruments | 33813-WS8 | Indigo Instruments | 33813-WS8 | 10 | $28.00 | [Link](https://www.indigoinstruments.com/test_strips/leak_detection/water-leak-indicator-test-sheet-33813-cr8.html) |
-| UniBit | MAX-CRAFT | UPC: 766871490035 | Amazon | STD-G | 1 | $26.99 | [Link](https://www.amazon.com/dp/B09F8TCLRY) |
-| Additional Standoffs | HELIFOUNER | UPC: 762102438777 | Amazon | Brass Spacer M2 240 | 1 | $12.96 | [Link](https://www.amazon.com/s?k=762102438777) |
-| SMA Bulkhead Connector | Amphenol/SV Microwave | 2991-6002 | Mouser | 523-2991-6002 | 1 | $70.62 | [Link](https://www.mouser.com/en/ProductDetail/Amphenol-SV-Microwave/2991-6002) |
+| UniBit | MAX-CRAFT | UPC: 766871490035 | Amazon | STD-G | 1 | $26.99 | [Link](https://www.amazon.com/dp/B087BG463W?lv=shuf&hvlocphy=84189&linkCode=df0&hvnetw=o&hvadid=80127120443891&hvbmt=be&hvlocint=&hvdev=c&hvocijid=5631656084682491440-B087BG463W-&hvqmt=e&hvexpln=0&tag=bingshoppinga-20&hvtargid=pla-4583726595565946&channelId=69&ref_=asc_df_B087BG463W&plpRedirect=mhFallback&th=1) |
+| Additional Standoffs | HELIFOUNER | UPC: 762102438777 | Amazon | Brass Spacer M2 240 | 1 | $12.96 | [Link](https://www.amazon.com/dp/B09F8TCLRY?lv=shuf&hvlocphy=84189&linkCode=df0&hvnetw=o&hvadid=80745595094033&hvbmt=be&hvlocint=&hvdev=c&hvocijid=7873833118029009950-B098XV7NWH-&hvqmt=e&hvexpln=0&tag=bingshoppinga-20&hvtargid=pla-4584345075734114&channelId=69&ref_=asc_df_B098XV7NWH&plpRedirect=mhFallback&th=1) |
+| SMA Bulkhead Connector | Amphenol/SV Microwave | 2991-6002 | Mouser | 523-2991-6002 | 1 | $70.62 | [Link](https://www.mouser.com/en/ProductDetail/Amphenol-SV-Microwave/2991-6002?qs=7k%2FPJvvdVHG2FDm5WvD56A%3D%3D&utm_source=Mectronic&utm_medium=aggregator&utm_campaign=2991-6002&utm_term=29916002&utm_content=Amphenol&Keyword=2991-6002) |
 | **Total** | | | | | | **$313.29** | |
 
 ### Weatherproofing Subsystem Budget
