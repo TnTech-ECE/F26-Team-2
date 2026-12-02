@@ -57,7 +57,7 @@ Additionally, the enclosure will accommodate external antenna connections throug
 
 
 **3D Model of Custom Mechanical Components:**
-![NEMA Enclosure BOM Callouts](./NEMA%20Enclosure%20BOM%20Callouts.png)
+![Weatherization BOM Enclosure Diagram](./Weatherization%20BOM%20Enclosure%20Diagram.png)
 
 **BOM:**
 
