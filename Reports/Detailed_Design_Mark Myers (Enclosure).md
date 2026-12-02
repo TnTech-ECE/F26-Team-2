@@ -60,7 +60,7 @@ Additionally, the enclosure will accommodate external antenna connections throug
 ![NEMA Enclosure BOM Callouts](./NEMA%20Enclosure%20BOM%20Callouts.png)
 
 **BOM:**
- ## Bill of Materials (BOM)
+## Bill of Materials (BOM)
 
 | Item | Manufacturer | Part Number | Distributor | Distributor Part Number | Quantity | Price | URL |
 | --- | --- | --- | --- | --- | ---: | ---: | --- |
@@ -72,11 +72,19 @@ Additionally, the enclosure will accommodate external antenna connections throug
 | Screws for Inserts | Polycase | SCREWS-011-100 | Polycase | SCREWS-011-100 | 1 (100 pack) | $4.22 | [Link](https://www.polycase.com/screws-011-100) |
 | PCB Standoffs | Polycase | MB-01-20 | Polycase | MB-01-20 | 1 (20 pack) | $18.99 | [Link](https://www.polycase.com/mb-01-20) |
 | Water Testing Strips | Indigo Instruments | 33813-WS8 | Indigo Instruments | 33813-WS8 | 10 | $28.00 | [Link](https://www.indigoinstruments.com/test_strips/leak_detection/water-leak-indicator-test-sheet-33813-cr8.html) |
-| UniBit | MAX-CRAFT | TBD | Amazon | STD-G | 1 | $26.99 | TBD |
-| Additional Standoffs | HELIFOUNER | TBD | Amazon | Brass Spacer M2 240 | 1 | $12.96 | TBD |
+| UniBit | MAX-CRAFT | UPC: 766871490035 | Amazon | STD-G | 1 | $26.99 | [Link](https://www.amazon.com/dp/B09F8TCLRY) |
+| Additional Standoffs | HELIFOUNER | UPC: 762102438777 | Amazon | Brass Spacer M2 240 | 1 | $12.96 | [Link](https://www.amazon.com/s?k=762102438777) |
 | SMA Bulkhead Connector | Amphenol/SV Microwave | 2991-6002 | Mouser | 523-2991-6002 | 1 | $70.62 | [Link](https://www.mouser.com/en/ProductDetail/Amphenol-SV-Microwave/2991-6002) |
-| **Total** | | | | | | **$313.29** 
+| **Total** | | | | | | **$313.29** | |
 
+### Weatherproofing Subsystem Budget
+
+| Description | Cost |
+| --- | ---: |
+| Allocated Subsystem Budget | $350.00 |
+| Total BOM Cost | $313.29 |
+| **Remaining Budget** | **$36.71** |
+| Percentage of Budget Used | 89.51% |
 
 **Analysis:**
 
