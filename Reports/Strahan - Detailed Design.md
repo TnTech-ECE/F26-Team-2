@@ -2,15 +2,15 @@
 ---
 The Power Management and Conditioning Subsystem (PMCS) is responsible for supplying stable, uninterrupted electrical energy to all operational components and peripherals of the Telluric Current Ground Fault Indicator (TC-GFI). Its primary function is to accept, isolate, condition, and distribute the electrical power required by the microcontroller, telecommunication module, data acquisition system (DAQ), and active analog front-end components. This subsystem ensures that each internal load receives power at the correct voltage level while maintaining exceptional electrical isolation and minimal noise to protect sensitive microvolt-level earth potential measurements.
 
-At a high level, the PMCS accepts unconditioned power from an external 5 V DC source, such as the Voltaic Systems V75 "Always-On" rechargeable power bank, with auxiliary off-grid charging provided by the plug-in 6 W monocrystalline solar panel. Once energy is delivered to the internal power conditioning network, it is routed through a certified board-mount isolated DC-DC converter (RECOM/Murata 1 W SIP4) that establishes a reinforced 2 kV galvanic isolation barrier. This barrier is critical to eliminating earth ground loops and protecting downstream instrumentation from the high Ground Potential Rise (GPR) and transient surges experienced when operating in high-voltage substation environments.
+At a high level, the PMCS accepts unconditioned power from an external 5 V DC source, such as the Voltaic Systems V75 "Always-On" rechargeable power bank, with auxiliary off-grid charging provided by the plug-in 10 W monocrystalline solar panel. Once energy is delivered to the internal power conditioning network, it is routed through a certified board-mount isolated DC-DC converter (RECOM/Murata 1 W SIP4) that establishes a reinforced 2 kV galvanic isolation barrier. This barrier is critical to eliminating earth ground loops and protecting downstream instrumentation from the high Ground Potential Rise (GPR) and transient surges experienced when operating in high-voltage substation environments [12],[11],[17].
 
-Following isolation, the power network converts and conditions energy into independent regulated digital and ultra-low-noise analog power rails using high-PSRR linear post-regulators (Analog Devices LT3042). These rails power all necessary computational and sensing components, ensuring stable voltage conditions and suppressing high-frequency switching ripple below 10 µV RMS, even during heavy active LTE transmission load steps.
+Following isolation, the power network converts and conditions energy into independent regulated digital and ultra-low-noise analog power rails using high-PSRR linear post-regulators (Analog Devices LT3042). These rails power all necessary computational and sensing components, ensuring stable voltage conditions and suppressing high-frequency switching ripple below 10 µV RMS, even during heavy active LTE transmission load steps [19].
 
 Rather than relying on fixed line power or direct high-voltage line attachment like conventional fault indicators, this architecture supports standalone, portable operation for non-contact telluric monitoring. Out in the field, the "Always-On" pack avoids low-current sleep shutoffs while pass-through solar charging helps sustain longer deployments; when testing, a standard USB wall adapter or host port can power the system.
 
 Overall, the PMCS is the foundation that supports the accuracy, safety, and field reliability of the TC-GFI. By combining galvanic isolation with clean, regulated power rails, it allows the sensing front-end, ADCs, and wireless telemetry to work together reliably for ground fault detection. 
 
-# Specifications and Constraints (MOST OF THIS NEEDS TO BE REFRENCED TO THE MIDTERM DOC)
+# Specifications and Constraints (Section in Reference to [36,37].)
 
 ---
 
@@ -19,10 +19,10 @@ The Power Management and Conditioning Subsystem (PMCS) is controlled by specific
 **1. Power Subsystem Specifications (TCS-PS) and Rationale:**
 - TCS-PS1 (Local Power & Minimal Maintenance): The system shall be powered locally and require power system maintenance at a minimal (at most 4 battery changes per year).
     - Rationale: Remote field deployment around Cookeville, Tennessee makes frequent battery swaps impractical and drives recurring labor and battery replacement costs.
-- TCS-PS2 (Surge Protection): The system shall incorporate surge protection devices complying with IEEE Std C62.41 to withstand high-voltage transient overvoltages and lightning-induced surges.
+- TCS-PS2 (Surge Protection): The system shall incorporate surge protection devices complying with IEEE Std C62.41 to withstand high-voltage transient overvoltages and lightning-induced surges[9].
     - Rationale: Outdoor and substation operation exposes power entry to fast transients that could damage downstream regulation and sensing hardware.
 - TCS-PS3 (Supercapacitor Charging via Telluric Currents — Voided): The original proposal included charging via telluric currents through a supercapacitor bank with no separate charging element.
-    - Rationale: Negotiated as void with Dr. Van Neste due to complexity; replaced by the Voltaic V75 "Always-On" power bank and 6 W solar panel architecture.
+    - Rationale: Negotiated as void with Dr. Van Neste due to complexity; replaced by the Voltaic V75 "Always-On" power bank and 10 W solar panel architecture.
 - TCS-PS4 (Low-Noise Regulators & LDOs): Regulator and LDO outputs shall meet low-noise requirements so no measurable power supply noise leaks into the sensor's bandwidth.
     - Rationale: Telluric measurements rely on small voltage readings where supply ripple or switching harmonics can degrade harmonic FFT.
 
@@ -37,7 +37,7 @@ The Power Management and Conditioning Subsystem (PMCS) is controlled by specific
     - Rationale: Multi-month autonomy reduces field maintenance visits and aligns with maintenance goals.
 - SR-05 (Transient Response): The regulation and post-regulation stages shall maintain voltage stability and limit transient sags to less than 5% during sudden microcontroller loads.
     - Rationale: Microcontroller wakeups and cellular transmission bursts create rapid current steps that could cause brownouts or resets without adequate transient response.
-- SR-06 (Regulatory and Battery Safety Alignment): Power subsystem component placement, wiring methods, and energy storage integration shall use relevant NEC design guidance (Articles 250, 690, and 725) and use a commercial battery pack with an integrated hardware Battery Management System (BMS). While UL 2056 and UL 1642 were initially referenced to capture lithium cell and power-bank safety expectations, they are no longer used as requirements here because documentation on the selected Voltaic Systems V75 pack identifies UN 38.3, IEC 62133, CE, and FCC rather than UL 2056 or UL 1642.
+- SR-06 (Regulatory and Battery Safety Alignment): Power subsystem component placement, wiring methods, and energy storage integration shall use relevant NEC design guidance (Articles 250, 690, and 725) and use a commercial battery pack with an integrated hardware Battery Management System (BMS). While UL 2056 and UL 1642 were initially referenced to capture lithium cell and power-bank safety expectations, they are no longer used as requirements here because documentation on the selected Voltaic Systems V75 pack identifies UN 38.3, IEC 62133, CE, and FCC rather than UL 2056 or UL 1642 [1],[12],[4],[5].
     - Rationale: UL 2056 and UL 1642 were originally included during early specification planning as familiar safety benchmarks for a 72 Wh lithium power bank, but moving away from them keeps the specification tied to known hardware ratings (IEC 62133, UN 38.3, CE, FCC, and internal BMS protections) and practical capstone scope. The UL 1642 applies to individual lithium cells and UL 2056 applies to standalone power banks, not to custom external circuitry or an entire field measurement system; if the TC-GFI were ever commercialized, safety evaluation would extend beyond just the power bank it would evaluate the finished equipment assembly and utility/environmental requirements. Using NEC Articles 250, 690, and 725 as design references supports clean ground-reference separation, inline DC/solar overcurrent protection, and physical spacing across low-voltage and isolated regions.
 
 **3. PMCS Subsystem Requirements and Rationale:**
@@ -53,9 +53,9 @@ The Power Management and Conditioning Subsystem (PMCS) is controlled by specific
     - Rationale: High-PSRR post-regulation helps to contain the switching ripple down to microvolt levels on the analog rail.
 - SRS-PMCS-006 (Supply Health Monitoring): The PMCS shall provide a monitoring interface to allow the system microcontroller to track incoming supply health or battery status.
     - Rationale: Enables battery/supply visibility and supports fail-safe status reporting rather than silent power degradation.
-- SRS-PMCS-007 (NEC Compliance): All component placement, internal wiring methods, and enclosure designs within the PMCS shall comply with National Electrical Code (NEC) requirements, specifically NFPA 70 Articles 250, 690, and 725.
+- SRS-PMCS-007 (NEC Compliance): All component placement, internal wiring methods, and enclosure designs within the PMCS shall comply with National Electrical Code (NEC) requirements, specifically NFPA 70 Articles 250, 690, and 725 [1].
     - Rationale: Establishes safe grounding/bonding, solar PV circuit protection, and low-voltage circuit segregation.
-- SRS-PMCS-008 (Pass-Through Solar Charging): The PMCS shall continue to supply regulated output rails without interruption or reset while the P106-S solar panel recharges the battery pack.
+- SRS-PMCS-008 (Pass-Through Solar Charging): The PMCS shall continue to supply regulated output rails without interruption or reset while the P110 solar panel recharges the battery pack.
     - Rationale: Prevents measurement gaps or telemetry dropouts during daytime solar recharging.
 - SRS-PMCS-009 (Subsystem Load Support): The PMCS shall support the load pulled by the Telecommunication, MCU, Microcontroller, and Data Acquisition systems.
     - Rationale: Ensures all active subsystems receive required current without starving or overloading the power stage.
@@ -77,15 +77,15 @@ The Power Management and Conditioning Subsystem (PMCS) is controlled by specific
 **5. PMCS Codes and Standards Table:**
 | Code / Standard | Role in PMCS Detailed Design | How the PMCS Designs to Fit It |
 | :--- | :--- | :--- |
-| **IEC 62133-2 & UN 38.3** | Battery safety & transport reference | Use pre-built Voltaic V75 pack with internal BMS; observe 0 °C to 45 °C charge and -15 °C to 60 °C discharge cutoffs. |
-| **NEC Art. 690** | Solar/DC wiring & fuse guidance | Add 1.5 A inline overcurrent fusing, proper wire/connector ratings, and solar input limits (P106-S into V75). |
-| **NEC Art. 250** | Grounding/bonding reference | Document AGND vs. GND single-point reference (no metal box chassis on ZQ-161407) and verify reference continuity. |
-| **NEC Art. 725** | Low-voltage circuit separation | Keep low-voltage DC/AFE signals segregated from external/field wiring across the isolation boundary. |
-| **IPC-2221 & IEC 60664-1** | PCB clearance & creepage spacing | Maintain a physical PCB isolation moat/slot between GND and AGND sized for the 2 kV isolation barrier and PD2 environment. |
-| **NEMA 250 / IEC 60529** | Environmental & ingress protection | House the V75 battery pack and PMCS electronics inside a sealed NEMA 6P / IP68 enclosure (ZQ-161407) with weatherproof glands. |
-| **IEEE Std 80** | Substation GPR / isolation reference | Provide 2 kV galvanic isolation across DC-DC and SPI signal paths to prevent GPR damage and ground loops. |
-| **IEEE Std C62.41** | Surge waveform reference | Apply input surge/TVS clamping (SMBJ6.0A) and current limiting ahead of the isolation barrier; avoid calling it a certification. |
-| **IEEE Std 1100** | Sensitive analog power/grounding | Use LC Pi-filtering and LT3042 high-PSRR LDO to keep analog rail noise under 10 µV RMS across the telluric band. |
+| **IEC 62133-2 & UN 38.3[4],[5]** | Battery safety & transport reference | Use pre-built Voltaic V75 pack with internal BMS; observe 0 °C to 45 °C charge and -15 °C to 60 °C discharge cutoffs. |
+| **NEC Art. 690[1]** | Solar/DC wiring & fuse guidance | Add 2 A inline overcurrent fusing, proper wire/connector ratings, and solar input limits (P110 into V75). |
+| **NEC Art. 250[1]** | Grounding/bonding reference | Document AGND vs. GND single-point reference (no metal box chassis on ZQ-161407) and verify reference continuity. |
+| **NEC Art. 725[1]** | Low-voltage circuit separation | Keep low-voltage DC/AFE signals segregated from external/field wiring across the isolation boundary. |
+| **IPC-2221 & IEC 60664-1[2],[3]** | PCB clearance & creepage spacing | Maintain a physical PCB isolation moat/slot between GND and AGND sized for the 2 kV isolation barrier and PD2 environment. |
+| **NEMA 250 / IEC 60529[6],[7]** | Environmental & ingress protection | House the V75 battery pack and PMCS electronics inside a sealed NEMA 6P / IP68 enclosure (ZQ-161407) with weatherproof glands. |
+| **IEEE Std 80[8]** | Substation GPR / isolation reference | Provide 2 kV galvanic isolation across DC-DC and SPI signal paths to prevent GPR damage and ground loops. |
+| **IEEE Std C62.41[9]** | Surge waveform reference | Apply input surge/TVS clamping (SMBJ6.0A) and current limiting ahead of the isolation barrier; avoid calling it a certification. |
+| **IEEE Std 1100[10]** | Sensitive analog power/grounding | Use LC Pi-filtering and LT3042 high-PSRR LDO to keep analog rail noise under 10 µV RMS across the telluric band. |
 
 # **Overview of Proposed Solution**
 --- 
@@ -93,16 +93,16 @@ The PMCS for the TC-GFI delivers conditioned, galvanically isolated, and low noi
 
 **1. Architecture Strategy**
 To protect micro-volt telluric signals from the digital switching noise and prevent ground loops or Ground Potential Rise (GPR) near substation testing from inaccurate measurements. The PMCS will use a split system for the isolated analog front-end and the non-isolated digital/telemetry side.
-- **Energy Harvesting and Storage Front-End**: A Voltaic Systems P106-S 6W / 6V solar panel feeds pass-through charging into a Voltaic Systems V75 "Always-On" lithium-ion power bank (20,100 mAh / 72 Wh) with built in BMS (IEC 62133 / UN 38.3). Using an "Always-On" pack such as the V75 prevents low current shut off during microamp/milliamp sleep windows while keeping the TC-GFI within budget and safety limits.
-- **Primary Input Protection:** Power exits the V75's USB-A "Always-On" port using a 20 AWG bare-wire pigtail harness through a master toggle switch and a 1.5 A inline fuse into a 2-pin PCB screw terminal. Than into a SMBJ6.0A TVS diode for transient/surge clamping and bulk decoupling (47 µF electrolytic & 0.1 µF ceramic) to stabilize load steps and feed the non-isolated digital (GND).
-- **2 kV Galvanic Isolation Barrier:** A RECOM/Murata 1 W 5V-to-5V isolated DC-DC converter with a digital isolator across SPI signal lines establishes a 2 kV galvanic isolation barrier separating non-isolated (GND) from isolated analog (AGND) across a physical PCB slot sized using IPC-2221 and IEC 60664-1.
-- **Ultra-Low-Noise Analog Rail:** On the isolated AGND side, the 5 V rail passes through an LC Pi-filter (ferrite bead + 10 µF MLCC) into two parallel Analog Devices LT3042 ultra-low-noise, high-PSRR LDOs (< 10 µV RMS ripple) one with a 33 kΩ RSET resistor for the 3.3 V rail (MCP3460R ADCs, AFE, and isolator secondary) and one with a 25 kΩ RSET resistor for the 2.5 V rail (AD7352 ADCs).
-- **Battery / Supply:** A 100 kΩ / 100 kΩ resistor voltage divider will be used to scale the supply voltage into the nRF9151 SAADC input so the system can log battery health and detect low charge or cold weather charging pauses (0 °C to 45 °C charge cutoff; -15 °C to 60 °C discharge cutoff on the V75).
+- **Energy Harvesting and Storage Front-End**: A Voltaic Systems P110 10 W / 6V solar panel feeds pass-through charging into a Voltaic Systems V75 "Always-On" lithium-ion power bank (20,100 mAh / 72 Wh) with built in BMS (IEC 62133 / UN 38.3). Using an "Always-On" pack such as the V75 prevents low current shut off during microamp/milliamp sleep windows while keeping the TC-GFI within budget and safety limits [11],[12],[4],[5].
+- **Primary Input Protection:** Power exits the V75's USB-A "Always-On" port using a 20 AWG bare-wire pigtail harness through a master toggle switch and a 2 A inline fuse into a 2-pin PCB screw terminal. Than into a SMBJ6.0A TVS diode for transient/surge clamping and bulk decoupling (47 µF electrolytic & 0.1 µF ceramic) to stabilize load steps and feed the non-isolated digital (GND) [15],[14],[13],[21],[20],[24],[27].
+- **2 kV Galvanic Isolation Barrier:** A RECOM/Murata 1 W 5V-to-5V isolated DC-DC converter with a digital isolator across SPI signal lines establishes a 2 kV galvanic isolation barrier separating non-isolated (GND) from isolated analog (AGND) across a physical PCB slot sized using IPC-2221 and IEC 60664-1 [17],[18],[2],[3].
+- **Ultra-Low-Noise Analog Rail:** On the isolated AGND side, the 5 V rail passes through an LC Pi-filter (ferrite bead + 10 µF MLCC) into two parallel Analog Devices LT3042 ultra-low-noise, high-PSRR LDOs (< 10 µV RMS ripple) one with a 33 kΩ RSET resistor for the 3.3 V rail (MCP3460R ADCs, AFE, and isolator secondary) and one with a 25 kΩ RSET resistor for the 2.5 V rail (AD7352 ADCs) [23],[25],[19],[28],[31],[30].
+- **Battery / Supply:** A 100 kΩ / 100 kΩ resistor voltage divider will be used to scale the supply voltage into the nRF9151 SAADC input so the system can log battery health and detect low charge or cold weather charging pauses (0 °C to 45 °C charge cutoff; -15 °C to 60 °C discharge cutoff on the V75) [11],[12],[29]-[31].
 
 **2. Why the Architecture fits the TC-GFI:**
 - **Noise and Signal Integrity:** Separating GND and AGND and post regulating with the LT3042 after LC filtering isolates the sensitive FFT measurement circuits from digital switching activity.
 - **Substation and Ground Loops:** Galvanic Isolation across both power and SPI paths breaks earth loops and lessens GPR coupling between field ground potentials.
-- **Field Practicality:** The V75 + P106-S combination provides high capacity (90-day target runtime on solar assisted charging under duty-cycled operation) with minimal complexity, while the cold weather solar charging limits below 0 °C and discharge cutoffs below -15 °C.
+- **Field Practicality:** The V75 + P110 combination provides high capacity (90-day target runtime on solar assisted charging under duty-cycled operation) with minimal complexity, while the cold weather solar charging limits below 0 °C and discharge cutoffs below -15 °C.
 
 **3. Power Budget**
 #### Component Power Budget (Referred to 5.0 V V75 Bus)
@@ -125,61 +125,59 @@ To protect micro-volt telluric signals from the digital switching noise and prev
 
 #### Solar vs. Non-Solar Runtime
 
-**Energy Baseline:** Voltaic V75 usable capacity = 72.36 Wh × 85% boost efficiency = **61.5 Wh** (≈ 12.3 Ah at 5 V). Voltaic P106-S (6 W) solar harvest assumes 65% end-to-end efficiency (17.55 Wh/day spring–fall; 9.75 Wh/day clear winter; 1.56 Wh/day heavy overcast).
+**Energy Baseline:** Voltaic V75 usable capacity = 72.36 Wh × 85% boost efficiency = **61.5 Wh** (≈ 12.3 Ah at 5 V). Voltaic P110 (10 W nominal / 9.54 W rated Pmpp) solar harvest assumes 65% end-to-end efficiency (29.25 Wh/day spring–fall; 16.25 Wh/day clear winter; 2.60 Wh/day heavy overcast).
 
 | Operating Scenario / Metric | Case A: Continuous 24/7 (`8.82 Wh/day`) | Case B: Duty-Cycled 10% (`1.28 Wh/day`) |
 | :--- | :---: | :---: |
 | **Non-Solar Battery Only Runtime** | **7.0 days** | **48.0 days** |
-| **Solar-Assisted: Spring–Fall Net Balance (17.55 Wh/day)** | 8.73 Wh/day (Surplus) | 16.27 Wh/day (Surplus) |
-| **Solar-Assisted: Clear Winter Net Balance (9.75 Wh/day, > 0 °C)** | 0.93 Wh/day (Surplus) | 8.47 Wh/day (Surplus) |
-| **Solar-Assisted: Normal Year-Round Timeline** | **Indefinite (Spring–Fall); Winter-Limited** | **Indefinite (90+ days)** |
-| **Heavy Overcast Survival (1.56 Wh/day)** | **8.5 days** (7.26 Wh/day deficit) | **Indefinite** (0.28 Wh/day surplus) |
+| **Solar-Assisted: Spring–Fall Net Balance (29.25 Wh/day)** | +20.43 Wh/day (Surplus) | +27.97 Wh/day (Surplus) |
+| **Solar-Assisted: Clear Winter Net Balance (16.25 Wh/day, > 0 °C)** | +7.43 Wh/day (Surplus) | +14.97 Wh/day (Surplus) |
+| **Solar-Assisted: Normal Year-Round Timeline** | **Indefinite (Spring–Fall & Clear Winter)** | **Indefinite (90+ days)** |
+| **Heavy Overcast Survival (2.60 Wh/day)** | **9.9 days** (6.22 Wh/day deficit) | **Indefinite** (+1.32 Wh/day surplus) |
 | **Continuous Sub-0 °C Freeze Survival (0 Wh/day)** | **7.0 days** (8.82 Wh/day deficit) | **48.0 days** (1.28 Wh/day deficit) |
 | **5 Day Freeze Battery Drain** | 44.1 Wh (71.7% of usable pack) | 6.4 Wh (10.4% of usable pack) |
-| **Winter Recovery Time (After 5 Day Freeze)** | **47.4 clear winter days** | **0.8 clear winter days (< 1 day)** |
+| **Winter Recovery Time (After 5 Day Freeze)** | **5.9 clear winter days** | **0.4 clear winter days (< 1 day)** |
 
 # **System Architecture**
 ---
 
 The overall architecture of the Power Management and Conditioning Subsystem (PMCS) is as follows:
-1. Solar energy is harvested by a Voltaic Systems P106-S 6 W / 6 V solar panel and fed through an IP68 weatherproof cable gland directly into the dedicated solar input of the V75 battery pack.
+1. Solar energy is harvested by a Voltaic Systems P110 10 W / 6 V solar panel and fed through an IP68 weatherproof cable gland directly into the dedicated solar input of the V75 battery pack.
 2. Energy is stored in a Voltaic Systems V75 "Always-on" lithium-ion power bank (20.100 mAh / 72.36 Wh; 61.5 Wh usable at 5V) with built in BMS and pass-through charging.
-3. The 5 V DC output exits one of the V75's USB-A "Always-On" ports using a 20 AWG bare-wire pigtail harness, through a master toggle switch and 1.5 A inline fuse into a 2-pin PCB screw terminal. Then goes through a low-leakage SMBJ6.0A TVS diode and 47 µF + 0.1 µF bulk decoupling to power the non-isolated digital (GND), including the Nordic nRF9151 DK and battery divider.
+3. The 5 V DC output exits one of the V75's USB-A "Always-On" ports using a 20 AWG bare-wire pigtail harness, through a master toggle switch and 2 A inline fuse into a 2-pin PCB screw terminal. Then goes through a low-leakage SMBJ6.0A TVS diode and 47 µF + 0.1 µF bulk decoupling to power the non-isolated digital (GND), including the Nordic nRF9151 DK and battery divider.
 4. A 2 kV galvanic isolation barrier formed by a RECOM/Murata 1 W 5V-to-5V isolated DC-DC converter (3 kV-rated variant), SPI digital isolators , and a physical copper-free PCB moat/slot sized per IPC-2221 and IEC 60664-1 (PD2) this separates noisy digital GND from quiet analog AGND.
 5. The isolated AGND side, an LC Pi-filter and two parallel Analog Devices LT3042 ultra-low-noise LDOs regulate the rail to clean 3.3 V and 2.5 V outputs (< 10 µV RMS) for the ADCs (3× MCP3460R, 2× AD7352), analog front-end, and isolator secondary, with electronics inside a sealed NEMA 6P / IP68 enclosure (ZQ-161407).
 
 **1.Solar Harvesting:**
-To support multi-month unattended field deployment, the V75 is paired with the Voltaic Systems P106-S 6 W / 6 V monocrystalline solar panel. The panel produces a maximum power voltage of 6.5 V, an open-circuit voltage of 7.67 V, a peak current of 960 mA, and a short-circuit current of 1.02 A, fitting directly within the V75's 5–6 V / 2 A dedicated solar input rating without needing an external charge controller. Under Cookeville, TN weather conditions (assuming 65% harvest efficiency), the panel has roughly 17.55 Wh/day in spring through fall and 9.75 Wh/day on clear winter days—exceeding both continuous (6.42 Wh/day) and duty-cycled (1.04 Wh/day) system demand whenever temperatures remain above the V75's 0 °C charge cutoff. The solar feed enters the enclosure through a weatherproof cable gland straight to the V75's solar input.
-(Image of solar panel)
+To support multi-month unattended field deployment, the V75 is paired with the Voltaic Systems P110 10 W / 6 V monocrystalline solar panel. The panel produces a maximum power voltage of 6.5 V, an open-circuit voltage of 7.67 V, a peak current of 960 mA, and a short-circuit current of 1.02 A, fitting directly within the V75's 5–6 V / 2 A dedicated solar input rating without needing an external charge controller. Under Cookeville, TN weather conditions (assuming 65% harvest efficiency), the panel has roughly 29.25 Wh/day in spring through fall and 16.25 Wh/day on clear winter days—exceeding both continuous (8.82 Wh/day) and duty-cycled (1.28 Wh/day) system demand whenever temperatures remain above the V75's 0 °C charge cutoff. The solar feed enters the enclosure through a weatherproof cable gland straight to the V75's solar input [11],[12].
+![Voltaic P110 Solar Panel](solarpanel.png)
 
 **2.Energy Storage:**
-PMCS uses the Voltaic Systems V75 Always-On USB Battery Pack (20,100 mAh, 72.36 Wh nominal). Accounting for internal 3.6 V-to-5 V boost conversion efficiency (~85%), the pack provides 61.5 Wh of usable energy at the 5 V output bus. Unlike standard consumer power banks that shut down when load current drops into the microamp or milliamp range, the V75's Always-On mode keeps the 5 V bus active during deep-sleep while supporting pass-through solar charging. Its built in hardware BMS is documented to IEC 62133 and UN 38.3 ratings provide over-charge, over-discharge, over-current, short-circuit, and thermal protections, enforcing charging cutoffs at 0 °C to 45 °C and discharge cutoffs at -15 °C to 60 °C. Each 5 V output port is rated up to 2.0 A, providing room above the TC-GFI's ~0.77 A worst-case peak draw.
-(image of V75)
+PMCS uses the Voltaic Systems V75 Always-On USB Battery Pack (20,100 mAh, 72.36 Wh nominal). Accounting for internal 3.6 V-to-5 V boost conversion efficiency (~85%), the pack provides 61.5 Wh of usable energy at the 5 V output bus. Unlike standard consumer power banks that shut down when load current drops into the microamp or milliamp range, the V75's Always-On mode keeps the 5 V bus active during deep-sleep while supporting pass-through solar charging. Its built in hardware BMS is documented to IEC 62133 and UN 38.3 ratings provide over-charge, over-discharge, over-current, short-circuit, and thermal protections, enforcing charging cutoffs at 0 °C to 45 °C and discharge cutoffs at -15 °C to 60 °C. Each 5 V output port is rated up to 2.0 A, providing room above the TC-GFI's ~0.77 A worst-case peak draw [12],[4],[5].
+![Voltaic V75 Power Bank](powerbank.png)
 
 **3.Enclosure and Primary Input Protection:**
-Both the V75 battery pack and the PMCS PCB are housed inside a sealed ZQ-161407 non-metallic polycarbonate enclosure rated NEMA 6P / IP68 (per NEMA 250 / IEC 60529) to protect against rain, dust, and standing water. Because the enclosure is non-metallic, there is no metal chassis to bond to earth ground; so, grounding focuses strictly on internal GND vs. AGND domain separation.
+Both the V75 battery pack and the PMCS PCB are housed inside a sealed ZQ-161407 non-metallic polycarbonate enclosure rated NEMA 6P / IP68 (per NEMA 250 / IEC 60529) to protect against rain, dust, and standing water. Because the enclosure is non-metallic, there is no metal chassis to bond to earth ground; so, grounding focuses strictly on internal GND vs. AGND domain separation [6],[7].
 
 Where the 5 V power feed from the V75 enters the PMCS PCB, three protective and stabilizing elements sit ahead of all downstream loads:
 
-- USB-A Always-On Pigtail, Master Toggle Switch, & Screw Terminal: A 20 AWG USB-A male to 2-pin bare-wire pigtail connects the V75's USB-A Always-On port through an IP68-rated 3–5 A DC SPST master toggle switch and inline fuse holder into a 2-pin PCB screw terminal. Using 20 AWG wire minimizes voltage drop during 500 mA LTE-M transmit bursts.
+- USB-A Always-On Pigtail, Master Toggle Switch, & Screw Terminal: A 20 AWG USB-A male to 2-pin bare-wire pigtail connects the V75's USB-A Always-On port through an IP68-rated 3–5 A DC SPST master toggle switch and inline fuse holder into a 2-pin PCB screw terminal. Using 20 AWG wire minimizes voltage drop during 500 mA LTE-M transmit bursts [15],[14],[21].
 
-- 1.5 A Inline Fuse: Sized at roughly 150–200% of the ~0.77 A worst-case simultaneous peak current to prevent tripping during cellular transmit bursts or startup spikes, while staying safely below the V75's 2.0 A port limit so hard faults blow clean.
-(image of inline fuse)
+-- **2 A Inline ATO Blade Fuse (Littelfuse 0287002.PXCN):** Placed in an off-board 18 AWG inline holder ahead of the PCB screw terminal. Applying a standard 75% thermal/ambient derating yields a 1.50 A continuous rating—roughly 2× above the ~0.77 A worst-case simultaneous peak current to prevent nuisance trips during LTE-M transmit bursts or capacitor inrush, while matching the V75's 2.0 A USB-A port limit to provide hard-fault protection for the 18–20 AWG harness and PCB (with only 41 mV voltage drop at 0.77 A across its 53.5 mΩ cold resistance) [13].
 
-- Low-Leakage SMBJ6.0A TVS Diode: Placed downstream of the fuse across +5 V and GND (cathode to +5 V, anode to GND) to clamp ESD and inductive transients (600 W peak pulse rating, 6.67 V minimum breakdown). Selecting a 6.0 V standoff device rather than a 5.0 V part avoids continuous reverse-leakage drain when the V75 outputs 5.05–5.20 V under light load, preserving the 90-day power budget.
-(Image of TVS Diode(
+- Low-Leakage SMBJ6.0A TVS Diode: Placed downstream of the fuse across +5 V and GND (cathode to +5 V, anode to GND) to clamp ESD and inductive transients (600 W peak pulse rating, 6.67 V minimum breakdown). Selecting a 6.0 V standoff device rather than a 5.0 V part avoids continuous reverse-leakage drain when the V75 outputs 5.05–5.20 V under light load, preserving the 90-day power budget [20].
 
-- Bulk Decoupling (47 µF Electrolytic + 0.1 µF Ceramic): Placed immediately after the protection stage to act as a local charge reservoir during sudden 300–500 mA nRF9151 LTE-M transmit bursts (limiting transient voltage sag to < 5%) while shunting high-frequency digital switching noise to GND.
-(image of box and capacitors)
+- Bulk Decoupling (47 µF Electrolytic + 0.1 µF Ceramic): Placed immediately after the protection stage to act as a local charge reservoir during sudden 300–500 mA nRF9151 LTE-M transmit bursts (limiting transient voltage sag to < 5%) while shunting high-frequency digital switching noise to GND [24],[27].
+![ZQ-161407 NEMA 6P / IP68](box.png)
 
 **4,5.Isolated Split-Rail PCB:**
-To prevent cellular switching noise, earth ground loops, and substation Ground Potential Rise (GPR, per IEEE Std 80) from corrupting microvolt-scale telluric measurements, the PMCS PCB is physically partitioned into two electrically separate domains with zero shared copper:
+To prevent cellular switching noise, earth ground loops, and substation Ground Potential Rise (GPR, per IEEE Std 80) from corrupting microvolt-scale telluric measurements, the PMCS PCB is physically partitioned into two electrically separate domains with zero shared copper [8]:
 
-- Non-Isolated Digital (GND): Feeds the protected 5 V bus directly to the Nordic nRF9151 DK (VIN 5V, rated 4.0–5.5 V), the primary side of the isolated DC-DC converter, and the primary side of the SPI digital isolators. A 100 kΩ / 100 kΩ resistor voltage divider scales the 5 V supply rail by half (2.5 V , drawing only 25 µA continuously) into the nRF9151's SAADC pin so it can monitor battery health.
+- Non-Isolated Digital (GND): Feeds the protected 5 V bus directly to the Nordic nRF9151 DK (VIN 5V, rated 4.0–5.5 V), the primary side of the isolated DC-DC converter, and the primary side of the SPI digital isolators. A 100 kΩ / 100 kΩ resistor voltage divider scales the 5 V supply rail by half (2.5 V , drawing only 25 µA continuously) into the nRF9151's SAADC pin so it can monitor battery health [29],[27].
 
-- 2 kV Galvanic Isolation Barrier: A RECOM or Murata 1 W 5V-to-5V isolated DC-DC converter ( 3 kV DC-rated variant for comfortable margin above the 2 kV requirement) transfers power magnetically across the barrier, while ADuM-series digital isolators carry the SPI bus (SCK, MOSI, MISO, CS) between the nRF9151 and the ADCs. On the PCB layout, all GND copper is confined to one half and all AGND copper to the other, separated across every layer by a 6.3–8.0 mm copper-free isolation moat (with an optional milled air slot) sized per IPC-2221 and IEC 60664-1 for a Pollution Degree 2 (PD2) environment.
+- 2 kV Galvanic Isolation Barrier: A RECOM or Murata 1 W 5V-to-5V isolated DC-DC converter ( 3 kV DC-rated variant for comfortable margin above the 2 kV requirement) transfers power magnetically across the barrier, while ADuM-series digital isolators carry the SPI bus (SCK, MOSI, MISO, CS) between the nRF9151 and the ADCs. On the PCB layout, all GND copper is confined to one half and all AGND copper to the other, separated across every layer by a 6.3–8.0 mm copper-free isolation moat (with an optional milled air slot) sized per IPC-2221 and IEC 60664-1 for a Pollution Degree 2 (PD2) environment [17],[18],[2],[3].
 
-- Ultra-Low-Noise Analog (AGND): On the secondary side of the isolated DC-DC converter, switching ripple and high-frequency spikes pass through an LC Pi-filter consisting of a series ferrite bead with two 10 µF MLCC capacitors (chosen over the 4.7 µF minimum to maintain capacitance under 5 V DC bias). The filtered 5 V rail feeds an Analog Devices LT3042 ultra-low-noise, high-PSRR LDO (79 dB PSRR at 1 MHz). A single 33 kΩ RSET resistor tied from the SET pin to AGND programs the internal 100 µA precision current source to output 3.3 V ($V_{\text{OUT}} = 100\,\mu\text{A} \times 33\,\text{k}\Omega = 3.3\,\text{V}$), paired with a 4.7 µF CSET bypass capacitor to drive output noise down to ~0.8 µV RMS (well below the < 10 µV RMS telluric band target). At ~20 mA active analog load, the LT3042 dissipates only ~44 mW, requiring no heatsink. This clean 3.3 V rail powers the ADR441 2.5 V voltage reference, AD7352 and MCP3460R ADCs, analog front-end amplifiers, and the secondary side of the SPI digital isolators.(Suggested Figure: Isolated Split-Rail PCB Partitioning / Block Diagram)
+- Ultra-Low-Noise Analog (AGND): On the secondary side of the isolated DC-DC converter, switching ripple and high-frequency spikes pass through an LC Pi-filter consisting of a series ferrite bead with two 10 µF MLCC capacitors (chosen over the 4.7 µF minimum to maintain capacitance under 5 V DC bias). The filtered 5 V rail feeds an Analog Devices LT3042 ultra-low-noise, high-PSRR LDO (79 dB PSRR at 1 MHz). A single 33 kΩ RSET resistor tied from the SET pin to AGND programs the internal 100 µA precision current source to output 3.3 V ($V_{\text{OUT}} = 100\,\mu\text{A} \times 33\,\text{k}\Omega = 3.3\,\text{V}$), paired with a 4.7 µF CSET bypass capacitor to drive output noise down to ~0.8 µV RMS (well below the < 10 µV RMS telluric band target). At ~20 mA active analog load, the LT3042 dissipates only ~44 mW, requiring no heatsink. This clean 3.3 V rail powers the ADR441 2.5 V voltage reference, AD7352 and MCP3460R ADCs, analog front-end amplifiers, and the secondary side of the SPI digital isolators [23],[25],[19],[28],[26],[30],[31].
 
 # **Interface with Other Subsystems**
 
@@ -188,8 +186,8 @@ To prevent cellular switching noise, earth ground loops, and substation Ground P
 
 | Interface ID | Signal / Rail | Source | Destination | Ground Domain | Nominal Level / Spec | Purpose & Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **IF-PMCS-01** | Solar Input | Voltaic P106-S Panel | Voltaic V75 Solar Port | Isolated input / GND | 6.5 V Vmp / 7.67 V Voc, 0.96 A max | Enters ZQ-161407 via weatherproof gland; managed by V75 BMS (0–45 °C charge window). |
-| **IF-PMCS-02** | Primary 5 V Bus | Voltaic V75 USB-A Always-On Port | PMCS PCB Screw Terminal | GND | 5.0 V DC, 2.0 A port limit | 20 AWG USB-A bare-wire pigtail routed through master toggle switch and 1.5 A inline fuse, followed by SMBJ6.0A TVS and 47 µF + 0.1 µF decoupling. |
+| **IF-PMCS-01** | Solar Input | Voltaic P110 Panel | Voltaic V75 Solar Port | Isolated input / GND | 5.71 V Vmp / 6.94 V Voc, 1.67 A max | Enters ZQ-161407 via weatherproof gland; managed by V75 BMS (0–45 °C charge window). |
+| **IF-PMCS-02** | Primary 5 V Bus | Voltaic V75 USB-A Always-On Port | PMCS PCB Screw Terminal | GND | 5.0 V DC, 2.0 A port limit | 20 AWG USB-A bare-wire pigtail routed through master toggle switch and 2 A inline fuse, followed by SMBJ6.0A TVS and 47 µF + 0.1 µF decoupling. |
 | **IF-PMCS-03** | Digital 5 V Rail (+5V_DIG) | PMCS Protected 5 V | Nordic nRF9151 DK (VIN 5V) | GND | 5.0 V DC (4.0–5.5 V allowed), 500 mA peak | Powers MCU, DSP, and LTE-M/GNSS cellular modem bursts via board headers (with test jumper). |
 | **IF-PMCS-04** | Battery Sensor | 100 kΩ / 100 kΩ Divider | nRF9151 DK SAADC Pin | GND | 2.5 V (0–3.0 V range), 25 µA | Continuous supply voltage monitoring on non-isolated digital side. |
 | **IF-PMCS-05** | Isolated Power Transfer | Primary 5 V (GND) | Isolated 5 V (AGND) | GND → AGND | 5 V to 5 V, 1 W max, ≥ 2 kV isolation | RECOM/Murata 3 kV-rated isolated DC-DC converter spanning the 6.3–8.0 mm PCB moat. |
@@ -198,14 +196,12 @@ To prevent cellular switching noise, earth ground loops, and substation Ground P
 | **IF-PMCS-08** | Clean Analog 2.5 V (+2.5V_ANA) | PMCS LT3042 #2 (25 kΩ RSET) | 2× AD7352 (VDD) | AGND | 2.5 V DC ±1%, ~20.8 mA active, < 10 µV RMS | Dedicated low-noise supply within AD7352 2.25–2.75 V VDD spec; includes test jumper. |
 | **IF-PMCS-9** | Status / Battery Health LEDs | nRF9151 DK GPIOs | External / Panel LEDs | GND | 1.8 V / 3.0 V logic, ~1–2 mA per LED | Power Status / Low-Battery LEDs (pulsed or press-to-test to protect power budget); isolated from AGND. |
 
-#**Schematic / PCB / Flowchart / LTSpice?**
+# Schematic / PCB / Flowchart
 
 ---
 
-# **Schematic / PCB / Flowchart / LTSpice?**
-
 ## Schematic
-The photos attached below is are rough schematics and designs of the PCB layout for the PMCS showing power rails connected to DAQ (Front-End) and nRF9151-DK. A table is provided to name components used and their function in the process. 
+The photos attached below are rough schematics and designs of the PCB layout developed in KiCad EDA 10.0.8 for the PMCS showing power rail connections to DAQ (Front-End) and nRF9151-DK. A table is provided to name components used and their function in the process [33]-[35]. 
 ![PMCS schematic](Schematic.png)
 
 | Component | Schematic Symbol | Function |
@@ -226,6 +222,7 @@ The photos attached below is are rough schematics and designs of the PCB layout 
 | 100 kΩ Resistor (0805) | R1, R2 | 1:1 voltage divider for VBAT_MON ADC sensing |
 | 25 kΩ Resistor (0805) | R3 | U3 SET pin programming resistor (2.5 V output) | 
 | 33 kΩ Resistor (0805) | R4 | U4 SET pin resistor (3.3 V output) | 
+Table References: [17]-[28]
 
 ## PCB Layout
 ![PMCS 2D PCB layout](PCB.png)
@@ -242,7 +239,7 @@ The photos attached below is are rough schematics and designs of the PCB layout 
 
 ## Bill of Materials
 
-Below is the complete Bill of Materials for the Power Management and Conditioning Subsystem (PMCS), split between. Prices reflect single-unit pre-tax distributor pricing; post-tax totals should include Tennessee combined sales tax (9.75% in Putnam County) and exclude shipping.
+Below is the complete Bill of Materials for the Power Management and Conditioning Subsystem (PMCS), split between. Prices reflect single-unit pre-tax distributor pricing; post-tax totals should include Tennessee combined sales tax (9.75% in Putnam County) and exclude shipping [11]-[28].
 
 **BOM: Material Specifications**
 | Component | RefDes | Total Cost (US$) | Qty | Manufacturer | Part No. | Distributor | Distributor Part No. | Purchase URL |
@@ -282,9 +279,9 @@ Below is the complete Bill of Materials for the Power Management and Conditionin
 
 ---
 
-This section evaluates the Power Management and Conditioning Subsystem (PMCS) against customer specifications (TCS-PS, TCS-WS, TCS-F), subsystem requirements (SR-01 through SR-06), and electrical standards (IEEE Std 80, IEEE Std 1100, IEEE Std C62.41, IEC 60664-1, and NFPA 70).
+This section evaluates the Power Management and Conditioning Subsystem (PMCS) against customer specifications (TCS-PS, TCS-WS, TCS-F), subsystem requirements (SR-01 through SR-06), and electrical standards (IEEE Std 80, IEEE Std 1100, IEEE Std C62.41, IEC 60664-1, and NFPA 70) [36],[8],[10],[9],[3],[1].
 
-### 1. Analog Power Quality, Ripple Effects, and Noise (SR-02, TCS-PS4, IEEE Std 1100)
+### 1. Analog Power Quality, Ripple Effects, and Noise (SR-02, TCS-PS4, IEEE Std 1100) [17],[19],[26],[28].
 To prevent switching harmonics from leaking into the telluric FFT band, the analog rails (+3.3V_ANALOG and +2.5V_ANALOG) must maintain switching ripple below 10 µV p-p and band noise below 10 µV RMS.
 
 #### Switching Ripple Suppression (LC Pi-Filter + LT3042 PSRR)
@@ -305,7 +302,7 @@ The LT3042 uses an internal 100 µA reference current source (I_noise = 6 nA RMS
 
 ---
 
-### 2. Voltage Regulation and Decoupling Analysis (`SR-01`, `SR-05`)
+### 2. Voltage Regulation and Decoupling Analysis (`SR-01`, `SR-05`) [19],[29],[24].
 - **Analog Rail Regulation (±2% Limit):** The LT3042 specifies ±1% SET-pin current accuracy and < 1 mV load regulation. Paired with RSET resistors (33 kΩ and 25 kΩ), total DC output error remains within ±1.1% across load and temperature, comfortably satisfying SR-01 (±2%).
 - **Digital Rail Decoupling & Load-Step Math (< 5% / 250 mV Sag Limit):** The nRF9151 DK draws up to 300–500 mA during LTE-M transmit bursts. Routing +5V_DIGITAL directly from the Voltaic V75 (2.0 A port rating) rather than through the 200 mA isolated DC-DC converter prevents brownouts. Modeling a 300 mA LTE-M current step over a 20 µs converter (Δt) response window across the 47 µF bulk capacitor (C):
   - ΔV = (I_step × Δt) / C = (0.300 A × 20 µs) / 47 µF = 128 mV (2.56% of 5.0 V)
@@ -313,7 +310,7 @@ The LT3042 uses an internal 100 µA reference current source (I_noise = 6 nA RMS
 
 ---
 
-### 3. Thermal Analysis and Component Derating (`TCS-WS2`)
+### 3. Thermal Analysis and Component Derating (`TCS-WS2`) [19],[17].
 Inside the sealed ZQ-161407 polycarbonate enclosure under peak Tennessee summer sun (41 °C), internal enclosure temperature is modeled at T_A = 50 °C. Using the LT3042 thermal resistance (θ_JA = 41 °C/W, max junction limit T_J,max = 125 °C):
 
 - **LT3042 #1 (+3.3V_ANALOG):** Supplies 11.2 mA active load + 2.0 mA quiescent current from the 5.0 V isolated rail:
@@ -326,11 +323,11 @@ Inside the sealed ZQ-161407 polycarbonate enclosure under peak Tennessee summer 
 
 ---
 
-### 4. Galvanic Isolation, Input Protection, and Standards (`SR-03`, `SR-06`, `TCS-PS2`)
+### 4. Galvanic Isolation, Input Protection, and Standards (`SR-03`, `SR-06`, `TCS-PS2`) [8],[3],[1],[13],[14],[20],[9],[12],[4],[5].
 - **2 kV Galvanic Isolation Barrier (IEEE Std 80, IEC 60664-1, NEC Art. 725):** Both power (3 kV rated RECOM/Murata isolated DC-DC) and SPI data lines (≥ 2.5 kV digital isolators) bridge a dedicated 6.3–8.0 mm copper free PCB isolation moat separating GND and AGND. This exceeds the 6.3 mm clearance target for NEC Art. 725 and IEC 60664-1 creepage/clearance requirements, blocking substation Ground Potential Rise (GPR) and earth ground loops.
-- **Inline Fuse Sizing (1.5 A, TCS-PCB1):** An off board 3–5 A DC master toggle switch and 1.5 A inline fuse sit in the enclosure harness between the V75 and PCB, keeping primary protection off the PCB per TCS-PCB1:
-  - I_fuse = 1.5 A × 0.75 = 1.125 A
-  - Satisfies I_peak (0.50 A) < I_fuse,derated (1.125 A) < I_V75,max (2.0 A) providing > 2× room above peak LTE bursts to prevent trips while below the V75's 2.0 A port limit.
+- **Inline Fuse Sizing (2 A, TCS-PCB1):** An off-board NKK M2011SD1W01 SPST master toggle switch and a 2 A fast-acting ATO blade fuse (Littelfuse 0287002.PXCN, 32 V DC, 1,000 A interrupting rating, -40 °C to +105 °C) sit in the enclosure between the V75 and PCB, keeping primary protection off the PCB per TCS-PCB1:
+  - $I_{\text{fuse,derated}} = 2.0\,\text{A} \times 0.75 = 1.50\,\text{A}$
+  - Satisfies $I_{\text{peak}}\,(0.77\,\text{A}) < I_{\text{fuse,derated}}\,(1.50\,\text{A}) < I_{\text{V75,max}}\,(2.0\,\text{A})$, providing ~2× continuous room above worst case simultaneous loads (preventing nuisance trips on LTE-M bursts and bulk-capacitor inrush) while pairing with the V75's internal 2.0 A port overcurrent protection to clear hard short-circuit faults safely before damaging the 18–20 AWG wiring.
 - **TVS Diode Selection & Clamping (SMBJ6.0A, IEEE Std C62.41):** A 5.0 V TVS (SMBJ5.0A) sits too close to the V75's nominal 5.0–5.2 V bus and risks reverse-leakage current that wastes battery energy. Selecting the SMBJ6.0A (600 W peak rating) satisfies the protection window:
   - Vmax (5.2 V) < V (6.0 V) < Vmin (6.67 V) 
   - V_C = 10.3 V (at I = 58.3 A, 10/1000 µs surge) < Vmax of downstream regulators (20 V on LT3042), clamping transients before they damage electronics.
@@ -338,13 +335,13 @@ Inside the sealed ZQ-161407 polycarbonate enclosure under peak Tennessee summer 
 
 ---
 
-### 5. Solar Harvest, Autonomy Math, and Winter Tradeoffs (`SR-04`, `TCS-PS1`, `TCS-WS2`)
+### 5. Solar Harvest, Autonomy Math, and Winter Tradeoffs (`SR-04`, `TCS-PS1`, `TCS-WS2`) [11],[12].
 
-#### Solar Panel Harvest Math (Voltaic P106-S, 6 W)
+#### Solar Panel Harvest Math (Voltaic P110, 10 W)
 Daily harvested energy is modeled as E_solar = P_panel × PSH × η_sys, using P_panel = 6 W, conservative charging/MPPT efficiency η_sys = 0.65, and Cookeville, TN Peak Sun Hours (PSH):
-- **Spring–Fall (4.5 PSH):** E_solar = 6 W × 4.5 h × 0.65 = 17.55 Wh/day
-- **Clear Winter (2.5 PSH, > 0 °C):** E_solar = 6 W × 2.5 h × 0.65 = 9.75 Wh/day
-- **Heavy Overcast (0.4 PSH):** E_solar = 6 W × 0.4 h × 0.65 = 1.56 Wh/day
+- **Spring–Fall (4.5 PSH):** E_solar = 10 W × 4.5 h × 0.65 = 29.25 Wh/day
+- **Clear Winter (2.5 PSH, > 0 °C):** E_solar = 10 W × 2.5 h × 0.65 = 16.25 Wh/day
+- **Heavy Overcast (0.4 PSH):** E_solar = 10 W × 0.4 h × 0.65 = 2.60 Wh/day
 
 #### Case A vs. Case B Daily Energy and Runtime Math
 Using the Voltaic V75 usable capacity E_batt = 72.36 Wh × 0.85 = 61.5 Wh and daily demand E_day = Σ(P_i × t_i):
@@ -372,12 +369,88 @@ Using the Voltaic V75 usable capacity E_batt = 72.36 Wh × 0.85 = 61.5 Wh and da
 | **SR-03 (Isolation)** | ≥ 2 kV galvanic barrier | 3 kV DC-DC + ≥ 2.5 kV SPI iso + 6.3–8.0 mm moat | **Pass** |
 | **SR-04 / TCS-PS1 (Autonomy)** | ≥ 90 days unattended | Indefinite (90+ days) in Case B; 48 days zero-solar | **Pass (Case B)** |
 | **SR-05 (Transients)** | < 5% (250 mV) sag on load steps | 128 mV (2.56%) sag with 47 µF bulk cap | **Pass** |
-| **SR-06 / TCS-PS2 (Safety/Surge)** | IEC 62133, UN 38.3, NEC, IEEE C62.41 | Certified V75 + 1.5 A fuse + SMBJ6.0A (V_C = 10.3 V) | **Pass** |
+| **SR-06 / TCS-PS2 (Safety/Surge)** | IEC 62133, UN 38.3, NEC, IEEE C62.41 | Certified V75 + 2 A fuse + SMBJ6.0A (V_C = 10.3 V) | **Pass** |
 | **TCS-WS2 (Thermal)** | -30 °C to +41 °C | PCB T_J ≤ 52.5 °C at 50 °C box; V75 cuts off at -15 °C | **Conditional*** |
-
-# **Artifical Intellegence (AI) Disclosure**
----
 
 # **References**
 ---
 
+[1] *National Electrical Code (NEC)*, NFPA 70, 2026 ed., National Fire Protection Association, Quincy, MA, USA, 2026. (Referenced Articles 250, 690, and 725).
+
+[2] *Generic Standard on Printed Board Design*, IPC-2221B, IPC — Association Connecting Electronics Industries, Bannockburn, IL, USA, Nov. 2012.
+
+[3] *Insulation Coordination for Equipment Within Low-Voltage Supply Systems — Part 1: Principles, Requirements and Tests*, IEC 60664-1:2020, International Electrotechnical Commission, Geneva, Switzerland, May 2020.
+
+[4] *Secondary Cells and Batteries Containing Alkaline or Other Non-Acid Electrolytes — Safety Requirements for Portable Sealed Secondary Lithium Cells, and for Batteries Made from Them, for Use in Portable Applications — Part 2: Lithium Systems*, IEC 62133-2:2017, International Electrotechnical Commission, Geneva, Switzerland, Feb. 2017.
+
+[5] *Recommendations on the Transport of Dangerous Goods: Manual of Tests and Criteria*, 7th rev. ed., Section 38.3 (UN 38.3), United Nations, New York, NY, USA, 2019.
+
+[6] *Enclosures for Electrical Equipment (1000 Volts Maximum)*, NEMA Standards Publication 250-2020, National Electrical Manufacturers Association, Rosslyn, VA, USA, 2020.
+
+[7] *Degrees of Protection Provided by Enclosures (IP Code)*, IEC 60529:1989+AMD1:1999+AMD2:2013, International Electrotechnical Commission, Geneva, Switzerland, 2013.
+
+[8] *IEEE Guide for Safety in AC Substation Grounding*, IEEE Std 80-2013 (Incorporating IEEE Std 80-2013/Cor 1-2015), May 2015.
+
+[9] *IEEE Recommended Practice on Characterization of Surges in Low-Voltage (1000 V and Less) AC Power Circuits*, IEEE Std C62.41.2-2002, Apr. 2003.
+
+[10] *IEEE Recommended Practice for Powering and Grounding Electronic Equipment (IEEE Emerald Book)*, IEEE Std 1100-2005, May 2006.
+
+[11] Voltaic Systems, "P110 10W 6V Solar Panel," *Voltaic Systems Technical Datasheet*, Brooklyn, NY, USA. [Online]. Available: https://voltaicsystems.com/10-watt-panel/
+
+[12] Voltaic Systems, "V75 Always-On USB Battery Pack (20,100 mAh / 72 Wh)," *Voltaic Systems Product Specification*, Brooklyn, NY, USA. [Online]. Available: https://voltaicsystems.com/v75/
+
+[13] Littelfuse, "ATO Blade Fuses — Rated 32V (0287 Series, 0287002.PXCN)," *Littelfuse Datasheet*, Chicago, IL, USA. [Online]. Available: https://www.digikey.com/en/products/detail/littelfuse-inc/0287002-PXCN/3102552
+
+[14] NKK Switches, "M Series Miniature Toggles (M2011SD1W01)," *NKK Switches Datasheet*, Scottsdale, AZ, USA. [Online]. Available: https://www.digikey.com/en/products/detail/nkk-switches/M2011SD1W01/27520632
+
+[15] Remington Industries, "UL1007 Stranded Hook-Up Wire (20 AWG & 24 AWG, 300 V, 80 °C)," *Remington Industries Product Specification*, Johnsburg, IL, USA. [Online]. Available: https://www.digikey.com/en/products/detail/remington-industries/24UL1007STRWHI25/11615093
+
+[16] Adam Tech, "HST-A Series Adhesive-Lined Dual-Wall Heat-Shrink Tubing (HST-A-095-BK-4-SR31)," *Adam Tech Datasheet*, Union, NJ, USA. [Online]. Available: https://www.digikey.com/en/products/detail/adam-tech/HST-A-095-BK-4-SR31/16687775
+
+[17] RECOM Power, "ROM Series 1W SIP4 Single Output Isolated DC/DC Converter (ROM-0505S, 3 kVDC)," *RECOM Power Datasheet*, Gmunden, Austria. [Online]. Available: https://www.digikey.com/en/products/detail/recom-power/ROM-0505S/2256410
+
+[18] Analog Devices, "ADuM140D/ADuM140E/ADuM141D/ADuM141E/ADuM142D/ADuM142E: Robust, 3.75 kV rms Quad-Channel Digital Isolators (ADUM141E1BRWZ)," *Analog Devices Datasheet*, Wilmington, MA, USA. [Online]. Available: https://www.digikey.com/en/products/detail/analog-devices-inc/ADUM141E1BRWZ/5583197
+
+[19] Analog Devices, "LT3042: 20V, 200mA, Ultralow Noise, Ultrahigh PSRR RF Linear Regulator (LT3042EMSE#PBF)," *Analog Devices Datasheet*, Wilmington, MA, USA. [Online]. Available: https://www.digikey.com/en/products/detail/analog-devices-inc/LT3042EMSE-PBF/5231262
+
+[20] Littelfuse, "SMBJ Series 600W Surface Mount TVS Diodes (SMBJ6.0A)," *Littelfuse Datasheet*, Chicago, IL, USA. [Online]. Available: https://www.digikey.com/en/products/detail/littelfuse-inc/SMBJ6-0A/285954
+
+[21] Phoenix Contact, "PCB Terminal Block — MKDS 1,5/2-5,08 (Part No. 1715721)," *Phoenix Contact Datasheet*, Blomberg, Germany. [Online]. Available: https://www.digikey.com/en/products/detail/phoenix-contact/1715721/260631
+
+[22] Sullins Connector Solutions, "0.100" [2.54 mm] Contact Centers Male Breakaway Headers (PBC02SAAN, PBC08SAAN, PBC10DAAN) and Shunts (SPC02SYAN)," *Sullins Connector Solutions Datasheets*, San Marcos, CA, USA. [Online]. Available: https://www.digikey.com/en/products/detail/sullins-connector-solutions/PBC10DAAN/861068
+
+[23] Murata Electronics, "Chip Ferrite Bead — BLM21SP601SH1D (600 Ω @ 100 MHz, 0805)," *Murata Manufacturing Co., Ltd. Datasheet*, Kyoto, Japan. [Online]. Available: https://www.digikey.com/en/products/detail/murata-electronics/BLM21SP601SH1D/10135379
+
+[24] Panasonic Industry, "Aluminum Electrolytic Capacitors — KA Series (ECE-A1EKA470, 47 µF, 25 V)," *Panasonic Industry Datasheet*, Osaka, Japan. [Online]. Available: https://www.digikey.com/en/products/detail/panasonic-industry/ECE-A1EKA470/44760
+
+[25] NIC Components Corp., "NMC Series Surface Mount Multilayer Ceramic Chip Capacitors (NMC0805X7R106K16TRPLPF, 10 µF, X7R, 16 V)," *NIC Components Datasheet*, Melville, NY, USA. [Online]. Available: https://www.digikey.com/en/products/detail/nic-components-corp/NMC0805X7R106K16TRPLPF/18895907
+
+[26] TDK Corporation, "C Series Commercial Grade Multilayer Ceramic Chip Capacitors (C2012X7R1C475K125AB, 4.7 µF, X7R, 16 V)," *TDK Datasheet*, Tokyo, Japan. [Online]. Available: https://www.digikey.com/en/products/detail/tdk/C2012X7R1C475K125AB/2619200
+
+[27] YAGEO, "Surface-Mount Ceramic Multilayer Capacitors (CC0805KRX7R9BB104, 0.1 µF, X7R, 50 V) and Thick-Film Chip Resistors (RC0805FR-07100KL, 100 kΩ, ±1%)," *YAGEO Datasheets*, New Taipei City, Taiwan. [Online]. Available: https://www.digikey.com/en/products/detail/yageo/CC0805KRX7R9BB104/302874
+
+[28] TE Connectivity, "CPF Series High Precision Thin Film Chip Resistors (CPF0805B25KE1 25 kΩ & CPF-A-0805B33KE 33 kΩ, ±0.1%, 25 ppm/°C)," *TE Connectivity Datasheet*, Schaffhausen, Switzerland. [Online]. Available: https://www.digikey.com/en/products/detail/te-connectivity-passive-product/CPF0805B25KE1/2385271
+
+[29] Nordic Semiconductor, "nRF9151 DK Hardware User Guide and Product Specification," *Nordic Semiconductor ASA*, Trondheim, Norway. [Online]. Available: https://www.nordicsemi.com/Products/Development-hardware/nRF9151-DK
+
+[30] Analog Devices, "AD7352: Dual, 12-Bit, 3 MSPS, Simultaneous Sampling SAR ADC," *Analog Devices Datasheet*, Wilmington, MA, USA. [Online]. Available: https://www.analog.com/en/products/ad7352.html
+
+[31] Microchip Technology, "MCP3461/2/4R: 2/4/8-Channel, 153.6 ksps, Low-Noise 16-Bit Delta-Sigma ADC," *Microchip Technology Datasheet*, Chandler, AZ, USA. [Online]. Available: https://www.microchip.com/
+
+[32] KiCad Development Team, *KiCad EDA*, Version 10.0.8, Oct. 2026. [Software]. Available: https://www.kicad.org/
+
+[33] Altium Academy, "Ground Separation in Isolated DC-DC Converters: PCB Design Tips," *YouTube*, Dec. 11, 2025. [Video]. Available: https://www.youtube.com/watch?v=e07nsSz8TsA
+
+[34] Phil's Lab, "Mixed-Signal Hardware/PCB Design Tips — Phil's Lab #88," *YouTube*, Dec. 22, 2022. [Video]. Available: https://www.youtube.com/watch?v=v6fTa6LRJLI
+
+[35] Phil's Lab, "KiCad 9 Hardware Design Tutorial (TI MSPM0) (1/2 Schematic)," *YouTube*, Oct. 28, 2025. [Video]. Available: https://www.youtube.com/watch?v=O-zNn5k5Bn4
+
+[36] TC-GFI Capstone Design Team, "Telluric Current Ground Fault Indicator (TC-GFI) Midterm Design Document," ECE 4961 Capstone Design I, Dept. of Electrical and Computer Engineering, Tennessee Technological University, Cookeville, TN, USA, Fall 2026.
+
+[37] Department of Electrical and Computer Engineering, Tennessee Technological University, *ECE Capstone Design Handbook: A Student Reference Guide for ECE 4961 (Capstone Design I) and ECE 4971 (Capstone Design II)*, Cookeville, TN, USA, 2026.
+
+
+### AI Tools Usage Disclosure
+---
+
+Google Gemini was used during the preparation of this document to assist with organizing the Detailed Design structure, cross-checking the report against the ECE Capstone Design Handbook rubric, and formatting the IEEE reference list.
