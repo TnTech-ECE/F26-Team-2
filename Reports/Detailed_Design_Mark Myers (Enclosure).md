@@ -84,7 +84,7 @@ Additionally, the enclosure will accommodate external antenna connections throug
 | Allocated Subsystem Budget | $350.00 |
 | Total BOM Cost | $313.29 |
 | **Remaining Budget** | **$36.71** |
-| Percentage of Budget Used | 89.51% |
+
 
 **Analysis:**
 
