@@ -1,11 +1,12 @@
-**FUNCTION OF THE SUBSYSTEM**:
+**Function of the Subsystem**:
  
  The primary function of the weatherproofing subsystem is to protect the internal electrical equipment  of the Telluric Current Ground Fault Indicator (TC-GFI) from environmental conditions that could cause the system not to function properly. Since our system is specially designed for outdoor deployment, the weatherproofing subsystem must account for protection against rainfall, humidity, and temperature fluctuations. 
 	
 
 The weatherproofing subsystem will consist of a protective enclosure that houses equipment associated with the data acquisition (DAQ), power distribution, microcontroller, and telecommunications subsystems of the TC-GFI. The enclosure must prevent water intrusion while allowing electrical wiring to safely enter and exit the enclosure without compromising its watertight integrity. Additionally, the subsystem must provide accessibility for maintenance, troubleshooting, and component replacement. External features will include an emergency shutoff switch (“kill switch”) and three LED indicators that display the remaining battery charge. The enclosure must also accommodate electrical connections to components located outside the enclosure, such as the solar panel and LED indicators, while maintaining environmental protection. Ultimately, the weatherproofing subsystem must protect the internal electronics while allowing all subsystems and external components to operate together reliably.
 
-**Specifications and Constraints**
+**Specifications and Constraints**:
+
 The weatherproofing subsystem of the TC-GFI must satisfy environmental, mechanical, operational, and economic constraints to ensure the system will help achieve Seal Team 2’s goal of making a system that will be operable in outdoor conditions. The enclosure must protect the internal electronics from water intrusion, temperature fluctuations, and corrosion. Additionally, the subsystem shall remain functional within an operating temperature range of -30°C to 60°C.
 
 The first primary constraint is maintaining the waterproof integrity of the enclosure while accommodating connections that occur inside and outside the enclosure. Electrical wiring must enter and exit the enclosure to support the solar panel, ground electrodes, external shutoff switch, and three battery-status LEDs. All cable entry and exit points must use cable glands to limit water intrusion. The effectiveness of these seals will be evaluated using liquid-indicating test strips placed inside the enclosure during water exposure testing.
@@ -16,7 +17,9 @@ The weatherproofing subsystem must also comply with applicable waterproofing sta
 
 Finally, the enclosure itself must not exceed the team’s allocated budget of $200, with a total subsystem budget of $350, which includes cable glands, DIN rails, liquid-indicating test strips, drill bits, and PVC housing for testing. The design must balance affordability, environmental protection, durability, and ease of modification while keeping the system operational. Any changes to the established specifications and constraints must be reviewed and approved by the team before final implementation.
 
-**Overview of Proposed Solution**
+**Overview of Proposed Solution**:
+
+
 The proposed solution for the weatherproofing subsystem of the TC-GFI is to use the ZQ-161407 polycarbonate enclosure, which has external dimensions of 16” × 14” × 8.2” and is rated NEMA Type 6P/IP68 [1]. This enclosure was chosen due to its waterproofing capabilities, durability, dimensions, and affordability. The affordability of this enclosure truly set this model apart from the rest, giving Seal Team 2 a larger margin for error within the allocated budget. This enclosure will serve as the primary protection for all other subsystems.
 To ensure optimal performance of the electrical connections between the internal and external components, the enclosure will be modified to include cable glands at designated entry and exit points. These cable glands will allow wiring to pass through the enclosure while maintaining a tight, waterproof seal. Additionally, the enclosure will accommodate an external shutoff switch and three LED indicators that display the remaining battery charge. These components will allow users to monitor and control the system without having to physically unscrew and open the enclosure.
 
@@ -24,7 +27,9 @@ Inside the enclosure, DIN rails will be installed to securely mount the designat
 
 To verify the effectiveness of this solution, the enclosure will undergo water exposure testing using liquid-indicating test strips. Additionally, it will be tested in an environmental chamber, where it will be exposed to temperatures beyond the stated operating limits to verify that the subsystem remains operational within the −30°C to 60°C temperature range.
 
-**Interface with Other Subsystems**
+**Interface with Other Subsystems**:
+
+
 The weatherproofing system of the TC-GFI is unique in the sense that interacts with every other subsystem to provide outdoor and physical protection. Though the weatherproofing system doesn’t transmit or process electrical signals, Seal Team 2 has distinguished it is still viable to illustrate how the weatherproofing subsystem interacts with the rest of the subsystems. With this being the case, Seal Team 2 will state how the weatherized subsystem interacts with each other subsystem.
 
 -	Interface with DAQ Subsystem
@@ -51,13 +56,14 @@ Additionally, the enclosure will accommodate external antenna connections throug
 
 
 
-3D Model of Custom Mechanical Components
+**3D Model of Custom Mechanical Components:**
 ![NEMA Enclosure BOM Callouts]
 
 
-BOM
+**BOM:**
  
-Analysis
+**Analysis:**
+
 The proposed weatherproofing subsystem has been designed to meet the environmental, mechanical, operational, and economic constraints established by Seal Team 2. The selection of the ZQ-161407 polycarbonate enclosure provides the foundation for a reliable weatherproofing solution due to its NEMA Type 6P/IP68 rating, available interior space, and affordability. By incorporating sealed electrical connections, DIN-rail mounting, and accessible external controls, the proposed design aims to protect the internal electronics while maintaining the intend purpose of the TC-GFI to measure electronic signals in the ground. 
 
 The most vital design consideration is preventing water intrusion into the enclosure. The ZQ-161407 enclosure was selected because its advertised NEMA Type 6P/IP68 rating provides a suitable solution for not only environmental protection, but it provides above adequate protection from prolonged water submersion. 
@@ -74,7 +80,7 @@ The economic constraints of the weatherproofing subsystem were significant facto
 
 Overall, the proposed weatherproofing subsystem provides a practical approach to protecting the TC-GFI’s internal components while maintaining the connections necessary for the system to operate. The ZQ-161407 along with the sealed cables, DIN rail, and external antenna connections will satisfy the established constraints without exceeding the allocated budget.  
 
-References 
+**References:** 
 
 [1].  Polycase, “ZQ-161407 extra-large submersible junction box.” Accessed: Nov. 26, 2026. [Online]. Available: https://www.polycase.com/zq-161407#ZQ-161407-94
 [2] . N. E. Hakiki, “Comparative study of structural and semiconducting properties of passive films and thermally grown oxides on AISI 304 stainless steel,” Corrosion Science, vol. 53, no. 9, pp. 2688–2699, Sep. 2011, doi: 10.1016/j.corsci.2011.05.012.
