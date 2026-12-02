@@ -77,7 +77,7 @@ Additionally, the enclosure will accommodate external antenna connections throug
 | SMA Bulkhead Connector | Amphenol/SV Microwave | 2991-6002 | Mouser | 523-2991-6002 | 1 | $70.62 | [Link](https://www.mouser.com/en/ProductDetail/Amphenol-SV-Microwave/2991-6002?qs=7k%2FPJvvdVHG2FDm5WvD56A%3D%3D&utm_source=Mectronic&utm_medium=aggregator&utm_campaign=2991-6002&utm_term=29916002&utm_content=Amphenol&Keyword=2991-6002) |
 | **Total** | | | | | | **$313.29** | |
 
-### Weatherproofing Subsystem Budget
+ **Weatherproofing Subsystem Budget**
 
 | Description | Cost |
 | --- | ---: |
