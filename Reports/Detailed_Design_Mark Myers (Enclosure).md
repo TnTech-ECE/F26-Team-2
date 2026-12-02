@@ -60,7 +60,7 @@ Additionally, the enclosure will accommodate external antenna connections throug
 ![NEMA Enclosure BOM Callouts](./NEMA%20Enclosure%20BOM%20Callouts.png)
 
 **BOM:**
-## Bill of Materials (BOM)
+
 
 | Item | Manufacturer | Part Number | Distributor | Distributor Part Number | Quantity | Price | URL |
 | --- | --- | --- | --- | --- | ---: | ---: | --- |
