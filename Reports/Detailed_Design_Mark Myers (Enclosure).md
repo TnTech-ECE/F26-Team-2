@@ -83,6 +83,12 @@ Overall, the proposed weatherproofing subsystem provides a practical approach to
 **References:** 
 
 [1].  Polycase, “ZQ-161407 extra-large submersible junction box.” Accessed: Nov. 26, 2026. [Online]. Available: https://www.polycase.com/zq-161407#ZQ-161407-94
+
+
 [2] . N. E. Hakiki, “Comparative study of structural and semiconducting properties of passive films and thermally grown oxides on AISI 304 stainless steel,” Corrosion Science, vol. 53, no. 9, pp. 2688–2699, Sep. 2011, doi: 10.1016/j.corsci.2011.05.012.
+
+
 [3]. J. Wang, J. Wang, and E.-H. Han, “Influence of conductivity on corrosion behavior of 304 stainless steel in high temperature aqueous environment,” Journal of Materials Science & Technology, vol. 32, no. 4, pp. 333–340, Apr. 2016, doi: 10.1016/j.jmst.2015.12.008.
+
+
 [4]. R. Dvorak, “What is patina on copper and how does it form?” Biology Insights, Jan. 5, 2026. Accessed: Nov. 26, 2026. [Online]. Available: https://biologyinsights.com/what-is-patina-on-copper-and-how-does-it-form/
