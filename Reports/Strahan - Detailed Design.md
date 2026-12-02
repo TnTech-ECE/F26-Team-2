@@ -149,12 +149,20 @@ The overall architecture of the Power Management and Conditioning Subsystem (PMC
 5. The isolated AGND side, an LC Pi-filter and two parallel Analog Devices LT3042 ultra-low-noise LDOs regulate the rail to clean 3.3 V and 2.5 V outputs (< 10 µV RMS) for the ADCs (3× MCP3460R, 2× AD7352), analog front-end, and isolator secondary, with electronics inside a sealed NEMA 6P / IP68 enclosure (ZQ-161407).
 
 **1.Solar Harvesting:**
-To support multi-month unattended field deployment, the V75 is paired with the Voltaic Systems P110 10 W / 6 V monocrystalline solar panel. The panel produces a maximum power voltage of 6.5 V, an open-circuit voltage of 7.67 V, a peak current of 960 mA, and a short-circuit current of 1.02 A, fitting directly within the V75's 5–6 V / 2 A dedicated solar input rating without needing an external charge controller. Under Cookeville, TN weather conditions (assuming 65% harvest efficiency), the panel has roughly 29.25 Wh/day in spring through fall and 16.25 Wh/day on clear winter days—exceeding both continuous (8.82 Wh/day) and duty-cycled (1.28 Wh/day) system demand whenever temperatures remain above the V75's 0 °C charge cutoff. The solar feed enters the enclosure through a weatherproof cable gland straight to the V75's solar input [11],[12].
-![Voltaic P110 Solar Panel](solarpanel.png)
+To support multi-month unattended field deployment, the V75 is paired with the Voltaic Systems P110 10 W / 6 V monocrystalline solar panel. The panel produces a maximum power voltage of 5.71 V, an open-circuit voltage of 6.94 V, a peak current of 1.76 A, and a short-circuit current of 1.74 A, fitting directly within the V75's 5–6 V / 2 A dedicated solar input rating without needing an external charge controller. Under Cookeville, TN weather conditions (assuming 65% harvest efficiency), the panel has roughly 29.25 Wh/day in spring through fall and 16.25 Wh/day on clear winter days—exceeding both continuous (8.82 Wh/day) and duty-cycled (1.28 Wh/day) system demand whenever temperatures remain above the V75's 0 °C charge cutoff. The solar feed enters the enclosure through a weatherproof cable gland straight to the V75's solar input [11],[12].
+
+<p align="center">
+  <img src="solarpanel.png" alt="Voltaic P110 Solar Panel" width="350"><br>
+  <em>Figure 1: Voltaic Systems P110 10 W / 6 V monocrystalline solar panel [11].</em>
+</p>
 
 **2.Energy Storage:**
 PMCS uses the Voltaic Systems V75 Always-On USB Battery Pack (20,100 mAh, 72.36 Wh nominal). Accounting for internal 3.6 V-to-5 V boost conversion efficiency (~85%), the pack provides 61.5 Wh of usable energy at the 5 V output bus. Unlike standard consumer power banks that shut down when load current drops into the microamp or milliamp range, the V75's Always-On mode keeps the 5 V bus active during deep-sleep while supporting pass-through solar charging. Its built in hardware BMS is documented to IEC 62133 and UN 38.3 ratings provide over-charge, over-discharge, over-current, short-circuit, and thermal protections, enforcing charging cutoffs at 0 °C to 45 °C and discharge cutoffs at -15 °C to 60 °C. Each 5 V output port is rated up to 2.0 A, providing room above the TC-GFI's ~0.77 A worst-case peak draw [12],[4],[5].
-![Voltaic V75 Power Bank](powerbank.png)
+
+<p align="center">
+  <img src="powerbank.png" alt="Voltaic V75 Power Bank" width="350"><br>
+  <em>Figure 2: Voltaic Systems V75 Always-On USB battery pack (20,100 mAh / 72 Wh) [12].</em>
+</p>
 
 **3.Enclosure and Primary Input Protection:**
 Both the V75 battery pack and the PMCS PCB are housed inside a sealed ZQ-161407 non-metallic polycarbonate enclosure rated NEMA 6P / IP68 (per NEMA 250 / IEC 60529) to protect against rain, dust, and standing water. Because the enclosure is non-metallic, there is no metal chassis to bond to earth ground; so, grounding focuses strictly on internal GND vs. AGND domain separation [6],[7].
@@ -168,7 +176,11 @@ Where the 5 V power feed from the V75 enters the PMCS PCB, three protective and 
 - Low-Leakage SMBJ6.0A TVS Diode: Placed downstream of the fuse across +5 V and GND (cathode to +5 V, anode to GND) to clamp ESD and inductive transients (600 W peak pulse rating, 6.67 V minimum breakdown). Selecting a 6.0 V standoff device rather than a 5.0 V part avoids continuous reverse-leakage drain when the V75 outputs 5.05–5.20 V under light load, preserving the 90-day power budget [20].
 
 - Bulk Decoupling (47 µF Electrolytic + 0.1 µF Ceramic): Placed immediately after the protection stage to act as a local charge reservoir during sudden 300–500 mA nRF9151 LTE-M transmit bursts (limiting transient voltage sag to < 5%) while shunting high-frequency digital switching noise to GND [24],[27].
-![ZQ-161407 NEMA 6P / IP68](box.png)
+
+<p align="center">
+  <img src="box.png" alt="ZQ-161407 NEMA 6P / IP68 Enclosure" width="350"><br>
+  <em>Figure 3: Sealed ZQ-161407 non-metallic polycarbonate enclosure rated NEMA 6P / IP68 [6], [7].</em>
+</p>
 
 **4,5.Isolated Split-Rail PCB:**
 To prevent cellular switching noise, earth ground loops, and substation Ground Potential Rise (GPR, per IEEE Std 80) from corrupting microvolt-scale telluric measurements, the PMCS PCB is physically partitioned into two electrically separate domains with zero shared copper [8]:
@@ -202,7 +214,10 @@ To prevent cellular switching noise, earth ground loops, and substation Ground P
 
 ## Schematic
 The photos attached below are rough schematics and designs of the PCB layout developed in KiCad EDA 10.0.8 for the PMCS showing power rail connections to DAQ (Front-End) and nRF9151-DK. A table is provided to name components used and their function in the process [33]-[35]. 
-![PMCS schematic](Schematic.png)
+<p align="center">
+  <img src="Schematic.png" alt="PMCS Schematic" width="800"><br>
+  <em>Figure 4: TC-GFI PMCS electrical schematic developed in KiCad EDA 10.0.8 [32].</em>
+</p>
 
 | Component | Schematic Symbol | Function |
 | --- | --- | --- |
@@ -225,13 +240,22 @@ The photos attached below are rough schematics and designs of the PCB layout dev
 Table References: [17]-[28]
 
 ## PCB Layout
-![PMCS 2D PCB layout](PCB.png)
+<p align="center">
+  <img src="PCB.png" alt="PMCS 2D PCB Layout" width="750"><br>
+  <em>Figure 5: TC-GFI PMCS 2D PCB layout showing primary digital (GND) and isolated analog (GNDA) domain separation [32].</em>
+</p>
 
 ## 3-D PCB
-![PMCS 3-D PCB rendering](3-D%20PCB.png)
+<p align="center">
+  <img src="3-D%20PCB.png" alt="PMCS 3-D PCB Rendering" width="750"><br>
+  <em>Figure 6: TC-GFI PMCS 3D PCB rendering illustrating component placement and isolation moat geometry [32].</em>
+</p>
 
 ## Flowchart
-![PMCS Flowchart](Flowchart.png)
+<p align="center">
+  <img src="Flowchart.png" alt="PMCS Flowchart" width="800"><br>
+  <em>Figure 7: TC-GFI PMCS end-to-end power conditioning, isolation, and telemetry signal flowchart.</em>
+</p>
 
 # **BOM**
 
