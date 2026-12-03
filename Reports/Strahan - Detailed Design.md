@@ -481,7 +481,7 @@ Google Gemini was used during the preparation of this document to assist with or
 ### Design Reconfiguration 
 ---
 ### Design Reconfiguration Disclosure
-**Notice:** Following a late-stage architecture revision to the Data Acquisition (DAQ) / Analog Front-End (AFE) subsystem, the isolated analog stage will now require a supply rail exceeding 5 V DC. Because the PMCS schematic, PCB layout, and analysis documented were completed against the earlier `+3.30 V` / `+2.50 V` isolated rail specification (fed by a 5 V-to-5 V `RECOM ROM-0505S` isolated DC-DC converter).
+**Notice:** Following a late-stage architecture revision to the Data Acquisition (DAQ) / Analog Front-End (AFE) subsystem, the isolated analog stage will now require new supply rails. Because the PMCS schematic, PCB layout, and analysis documented were completed with a previous DAQ design changes to the PMCS will be required.
 **Reconfiguration Plan (Winter Break – Early Capstone II):**
 * **Planned Updates:** Over Winter Break and Week 1 of Capstone II, the isolated power stage will be updated.
 * **Re-Verification Scope:** Once the DAQ subsystem locks its final voltage and current requirements, the PMCS power budget, thermal dissipation, autonomy math, BOM, and KiCad PCB will be updated.
