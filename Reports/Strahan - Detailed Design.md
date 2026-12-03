@@ -77,7 +77,7 @@ The Power Management and Conditioning Subsystem (PMCS) is controlled by specific
 **5. PMCS Codes and Standards Table:**
 | Code / Standard | Role in PMCS Detailed Design | How the PMCS Designs to Fit It |
 | :--- | :--- | :--- |
-| **IEC 62133-2 & UN 38.3[4],[5]** | Battery safety & transport reference | Use pre-built Voltaic V75 pack with internal BMS; observe 0 °C to 45 °C charge and -15 °C to 60 °C discharge cutoffs. |
+| **IEC 62133-2 & UN 38.3[4],[5]** | Battery safety & transport reference | Use pre-built Voltaic V75 pack with internal BMS. |
 | **NEC Art. 690[1]** | Solar/DC wiring & fuse guidance | Add 2 A inline overcurrent fusing, proper wire/connector ratings, and solar input limits (P110 into V75). |
 | **NEC Art. 250[1]** | Grounding/bonding reference | Document AGND vs. GND single-point reference (no metal box chassis on ZQ-161407) and verify reference continuity. |
 | **NEC Art. 725[1]** | Low-voltage circuit separation | Keep low-voltage DC/AFE signals segregated from external/field wiring across the isolation boundary. |
@@ -97,7 +97,7 @@ To protect micro-volt telluric signals from the digital switching noise and prev
 - **Primary Input Protection:** Power exits the V75's USB-A "Always-On" port using a 20 AWG bare-wire pigtail harness through a master toggle switch and a 2 A inline fuse into a 2-pin PCB screw terminal. Than into a SMBJ6.0A TVS diode for transient/surge clamping and bulk decoupling (47 µF electrolytic & 0.1 µF ceramic) to stabilize load steps and feed the non-isolated digital (GND) [15],[14],[13],[21],[20],[24],[27].
 - **2 kV Galvanic Isolation Barrier:** A RECOM/Murata 1 W 5V-to-5V isolated DC-DC converter with a digital isolator across SPI signal lines establishes a 2 kV galvanic isolation barrier separating non-isolated (GND) from isolated analog (AGND) across a physical PCB slot sized using IPC-2221 and IEC 60664-1 [17],[18],[2],[3].
 - **Ultra-Low-Noise Analog Rail:** On the isolated AGND side, the 5 V rail passes through an LC Pi-filter (ferrite bead + 10 µF MLCC) into two parallel Analog Devices LT3042 ultra-low-noise, high-PSRR LDOs (< 10 µV RMS ripple) one with a 33 kΩ RSET resistor for the 3.3 V rail (MCP3460R ADCs, AFE, and isolator secondary) and one with a 25 kΩ RSET resistor for the 2.5 V rail (AD7352 ADCs) [23],[25],[19],[28],[31],[30].
-- **Battery / Supply:** A 100 kΩ / 100 kΩ resistor voltage divider will be used to scale the supply voltage into the nRF9151 SAADC input so the system can log battery health and detect low charge or cold weather charging pauses (0 °C to 45 °C charge cutoff; -15 °C to 60 °C discharge cutoff on the V75) [11],[12],[29]-[31].
+- **Battery / Supply:** A 100 kΩ / 100 kΩ resistor voltage divider will be used to scale the supply voltage into the nRF9151 SAADC input so the system can log battery health and detect low charge [11],[12],[29]-[31].
 
 **2. Why the Architecture fits the TC-GFI:**
 - **Noise and Signal Integrity:** Separating GND and AGND and post regulating with the LT3042 after LC filtering isolates the sensitive FFT measurement circuits from digital switching activity.
@@ -117,8 +117,7 @@ To protect micro-volt telluric signals from the digital switching noise and prev
 | **Isolated Analog Domain (DC-DC, 2× LT3042, 3× MCP3460R, 2× AD7352, AFE, Isolator Sec.)** | AGND | 5.0 V in | 51.4 mA | 257.1 mW | 0.0 mA** | 6.171 Wh/day | 0.617 Wh/day |
 | **Total Daily Energy Demand** | **Both** | **5.0 V** | **68.5 mA (base)** | **342.3 mW (base)** | **1.5 mA** | **8.82 Wh/day** | **1.28 Wh/day** |
 
-*\*nRF9151 SiP PSM floor is 2.7 µA; 1.0 mA conservatively budgets DK board overhead.*  
-*\*\*\*LEDs draw ~1–2 mA only when pulsed (0.5% duty cycle) or activated via momentary test button, contributing < 0.003 Wh/day.*  
+*\*nRF9151 SiP PSM floor is 2.7 µA; 1.0 mA conservatively budgets DK board overhead.*   
 *\*\*\*\*Case A assumes 24 hr/day continuous sensing + 24 min/day (0.4 hr) LTE-M TX. Case B assumes 2.4 hr/day active sensing + 12 min/day (0.2 hr) LTE-M TX + 21.4 hr/day sleep.*
 
 ---
@@ -130,8 +129,8 @@ To protect micro-volt telluric signals from the digital switching noise and prev
 | Operating Scenario / Metric | Case A: Continuous 24/7 (`8.82 Wh/day`) | Case B: Duty-Cycled 10% (`1.28 Wh/day`) |
 | :--- | :---: | :---: |
 | **Non-Solar Battery Only Runtime** | **7.0 days** | **48.0 days** |
-| **Solar-Assisted: Spring–Fall Net Balance (29.25 Wh/day)** | +20.43 Wh/day (Surplus) | +27.97 Wh/day (Surplus) |
-| **Solar-Assisted: Clear Winter Net Balance (16.25 Wh/day, > 0 °C)** | +7.43 Wh/day (Surplus) | +14.97 Wh/day (Surplus) |
+| **Solar-Assisted: Spring–Fall (29.25 Wh/day)** | +20.43 Wh/day (Surplus) | +27.97 Wh/day (Surplus) |
+| **Solar-Assisted: Clear Winter (16.25 Wh/day, > 0 °C)** | +7.43 Wh/day (Surplus) | +14.97 Wh/day (Surplus) |
 | **Solar-Assisted: Normal Year-Round Timeline** | **Indefinite (Spring–Fall & Clear Winter)** | **Indefinite (90+ days)** |
 | **Heavy Overcast Survival (2.60 Wh/day)** | **9.9 days** (6.22 Wh/day deficit) | **Indefinite** (+1.32 Wh/day surplus) |
 | **Continuous Sub-0 °C Freeze Survival (0 Wh/day)** | **7.0 days** (8.82 Wh/day deficit) | **48.0 days** (1.28 Wh/day deficit) |
@@ -145,7 +144,7 @@ The overall architecture of the Power Management and Conditioning Subsystem (PMC
 1. Solar energy is harvested by a Voltaic Systems P110 10 W / 6 V solar panel and fed through an IP68 weatherproof cable gland directly into the dedicated solar input of the V75 battery pack.
 2. Energy is stored in a Voltaic Systems V75 "Always-on" lithium-ion power bank (20.100 mAh / 72.36 Wh; 61.5 Wh usable at 5V) with built in BMS and pass-through charging.
 3. The 5 V DC output exits one of the V75's USB-A "Always-On" ports using a 20 AWG bare-wire pigtail harness, through a master toggle switch and 2 A inline fuse into a 2-pin PCB screw terminal. Then goes through a low-leakage SMBJ6.0A TVS diode and 47 µF + 0.1 µF bulk decoupling to power the non-isolated digital (GND), including the Nordic nRF9151 DK and battery divider.
-4. A 2 kV galvanic isolation barrier formed by a RECOM/Murata 1 W 5V-to-5V isolated DC-DC converter (3 kV-rated variant), SPI digital isolators , and a physical copper-free PCB moat/slot sized per IPC-2221 and IEC 60664-1 (PD2) this separates noisy digital GND from quiet analog AGND.
+4. A 2 kV galvanic isolation barrier formed by a RECOM/Murata 1 W 5V-to-5V isolated DC-DC converter, SPI digital isolators , and a physical copper-free PCB moat/slot sized per IPC-2221 and IEC 60664-1 (PD2) this separates noisy digital GND from quiet analog AGND.
 5. The isolated AGND side, an LC Pi-filter and two parallel Analog Devices LT3042 ultra-low-noise LDOs regulate the rail to clean 3.3 V and 2.5 V outputs (< 10 µV RMS) for the ADCs (3× MCP3460R, 2× AD7352), analog front-end, and isolator secondary, with electronics inside a sealed NEMA 6P / IP68 enclosure (ZQ-161407).
 
 **1.Solar Harvesting:**
@@ -157,7 +156,7 @@ To support multi-month unattended field deployment, the V75 is paired with the V
 </p>
 
 **2.Energy Storage:**
-PMCS uses the Voltaic Systems V75 Always-On USB Battery Pack (20,100 mAh, 72.36 Wh nominal). Accounting for internal 3.6 V-to-5 V boost conversion efficiency (~85%), the pack provides 61.5 Wh of usable energy at the 5 V output bus. Unlike standard consumer power banks that shut down when load current drops into the microamp or milliamp range, the V75's Always-On mode keeps the 5 V bus active during deep-sleep while supporting pass-through solar charging. Its built in hardware BMS is documented to IEC 62133 and UN 38.3 ratings provide over-charge, over-discharge, over-current, short-circuit, and thermal protections, enforcing charging cutoffs at 0 °C to 45 °C and discharge cutoffs at -15 °C to 60 °C. Each 5 V output port is rated up to 2.0 A, providing room above the TC-GFI's ~0.77 A worst-case peak draw [12],[4],[5].
+PMCS uses the Voltaic Systems V75 Always-On USB Battery Pack (20,100 mAh, 72.36 Wh nominal). Accounting for internal 3.6 V-to-5 V boost conversion efficiency (~85%), the pack provides 61.5 Wh of usable energy at the 5 V output bus. Unlike standard consumer power banks that shut down when load current drops into the microamp or milliamp range, the V75's Always-On mode keeps the 5 V bus active during deep-sleep while supporting pass-through solar charging. Its built in hardware BMS is documented to IEC 62133 and UN 38.3 ratings provide over-charge, over-discharge, over-current, short-circuit, and thermal protections, enforcing charging cutoffs at 0 °C to 45 °C. Each 5 V output port is rated up to 2.0 A, providing room above the TC-GFI's ~0.77 A worst-case peak draw [12],[4],[5].
 
 <p align="center">
   <img src="powerbank.png" alt="Voltaic V75 Power Bank" width="350"><br>
@@ -167,11 +166,11 @@ PMCS uses the Voltaic Systems V75 Always-On USB Battery Pack (20,100 mAh, 72.36 
 **3.Enclosure and Primary Input Protection:**
 Both the V75 battery pack and the PMCS PCB are housed inside a sealed ZQ-161407 non-metallic polycarbonate enclosure rated NEMA 6P / IP68 (per NEMA 250 / IEC 60529) to protect against rain, dust, and standing water. Because the enclosure is non-metallic, there is no metal chassis to bond to earth ground; so, grounding focuses strictly on internal GND vs. AGND domain separation [6],[7].
 
-Where the 5 V power feed from the V75 enters the PMCS PCB, three protective and stabilizing elements sit ahead of all downstream loads:
+Where the 5 V power feed from the V75 enters the PMCS PCB, three protective elements sit ahead of all downstream loads:
 
 - USB-A Always-On Pigtail, Master Toggle Switch, & Screw Terminal: A 20 AWG USB-A male to 2-pin bare-wire pigtail connects the V75's USB-A Always-On port through an IP68-rated 3–5 A DC SPST master toggle switch and inline fuse holder into a 2-pin PCB screw terminal. Using 20 AWG wire minimizes voltage drop during 500 mA LTE-M transmit bursts [15],[14],[21].
 
--- **2 A Inline ATO Blade Fuse (Littelfuse 0287002.PXCN):** Placed in an off-board 18 AWG inline holder ahead of the PCB screw terminal. Applying a standard 75% thermal/ambient derating yields a 1.50 A continuous rating—roughly 2× above the ~0.77 A worst-case simultaneous peak current to prevent nuisance trips during LTE-M transmit bursts or capacitor inrush, while matching the V75's 2.0 A USB-A port limit to provide hard-fault protection for the 18–20 AWG harness and PCB (with only 41 mV voltage drop at 0.77 A across its 53.5 mΩ cold resistance) [13].
+- 2 A Inline ATO Blade Fuse (Littelfuse 0287002.PXCN):** Placed in an off-board 18 AWG inline holder ahead of the PCB screw terminal. Applying a standard 75% thermal/ambient derating yields a 1.50 A continuous rating—roughly 2× above the ~0.77 A worst-case simultaneous peak current to prevent nuisance trips during LTE-M transmit bursts or capacitor inrush, while matching the V75's 2.0 A USB-A port limit to provide hard-fault protection for the 18–20 AWG harness and PCB (with only 41 mV voltage drop at 0.77 A across its 53.5 mΩ cold resistance) [13].
 
 - Low-Leakage SMBJ6.0A TVS Diode: Placed downstream of the fuse across +5 V and GND (cathode to +5 V, anode to GND) to clamp ESD and inductive transients (600 W peak pulse rating, 6.67 V minimum breakdown). Selecting a 6.0 V standoff device rather than a 5.0 V part avoids continuous reverse-leakage drain when the V75 outputs 5.05–5.20 V under light load, preserving the 90-day power budget [20].
 
@@ -187,7 +186,7 @@ To prevent cellular switching noise, earth ground loops, and substation Ground P
 
 - Non-Isolated Digital (GND): Feeds the protected 5 V bus directly to the Nordic nRF9151 DK (VIN 5V, rated 4.0–5.5 V), the primary side of the isolated DC-DC converter, and the primary side of the SPI digital isolators. A 100 kΩ / 100 kΩ resistor voltage divider scales the 5 V supply rail by half (2.5 V , drawing only 25 µA continuously) into the nRF9151's SAADC pin so it can monitor battery health [29],[27].
 
-- 2 kV Galvanic Isolation Barrier: A RECOM or Murata 1 W 5V-to-5V isolated DC-DC converter ( 3 kV DC-rated variant for comfortable margin above the 2 kV requirement) transfers power magnetically across the barrier, while ADuM-series digital isolators carry the SPI bus (SCK, MOSI, MISO, CS) between the nRF9151 and the ADCs. On the PCB layout, all GND copper is confined to one half and all AGND copper to the other, separated across every layer by a 6.3–8.0 mm copper-free isolation moat (with an optional milled air slot) sized per IPC-2221 and IEC 60664-1 for a Pollution Degree 2 (PD2) environment [17],[18],[2],[3].
+- 2 kV Galvanic Isolation Barrier: A RECOM 1 W 5V-to-5V isolated DC-DC converter ( 3 kV DC-rated above the 2 kV requirement) transfers power across the barrier, while ADuM-series digital isolators carry the SPI bus (SCK, MOSI, MISO, CS) between the nRF9151 and the ADCs. On the PCB layout, all GND copper is confined to one half and all AGND copper to the other, separated across every layer by a 6.3–8.0 mm copper-free isolation moat (with an optional milled air slot) sized per IPC-2221 and IEC 60664-1 for a Pollution Degree 2 (PD2) environment [17],[18],[2],[3].
 
 - Ultra-Low-Noise Analog (AGND): On the secondary side of the isolated DC-DC converter, switching ripple and high-frequency spikes pass through an LC Pi-filter consisting of a series ferrite bead with two 10 µF MLCC capacitors (chosen over the 4.7 µF minimum to maintain capacitance under 5 V DC bias). The filtered 5 V rail feeds an Analog Devices LT3042 ultra-low-noise, high-PSRR LDO (79 dB PSRR at 1 MHz). A single 33 kΩ RSET resistor tied from the SET pin to AGND programs the internal 100 µA precision current source to output 3.3 V ($V_{\text{OUT}} = 100\,\mu\text{A} \times 33\,\text{k}\Omega = 3.3\,\text{V}$), paired with a 4.7 µF CSET bypass capacitor to drive output noise down to ~0.8 µV RMS (well below the < 10 µV RMS telluric band target). At ~20 mA active analog load, the LT3042 dissipates only ~44 mW, requiring no heatsink. This clean 3.3 V rail powers the ADR441 2.5 V voltage reference, AD7352 and MCP3460R ADCs, analog front-end amplifiers, and the secondary side of the SPI digital isolators [23],[25],[19],[28],[26],[30],[31].
 
@@ -200,12 +199,12 @@ To prevent cellular switching noise, earth ground loops, and substation Ground P
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **IF-PMCS-01** | Solar Input | Voltaic P110 Panel | Voltaic V75 Solar Port | Isolated input / GND | 5.71 V Vmp / 6.94 V Voc, 1.67 A max | Enters ZQ-161407 via weatherproof gland; managed by V75 BMS (0–45 °C charge window). |
 | **IF-PMCS-02** | Primary 5 V Bus | Voltaic V75 USB-A Always-On Port | PMCS PCB Screw Terminal | GND | 5.0 V DC, 2.0 A port limit | 20 AWG USB-A bare-wire pigtail routed through master toggle switch and 2 A inline fuse, followed by SMBJ6.0A TVS and 47 µF + 0.1 µF decoupling. |
-| **IF-PMCS-03** | Digital 5 V Rail (+5V_DIG) | PMCS Protected 5 V | Nordic nRF9151 DK (VIN 5V) | GND | 5.0 V DC (4.0–5.5 V allowed), 500 mA peak | Powers MCU, DSP, and LTE-M/GNSS cellular modem bursts via board headers (with test jumper). |
+| **IF-PMCS-03** | Digital 5 V Rail (+5V_DIG) | PMCS Protected 5 V | Nordic nRF9151 DK (VIN 5V) | GND | 5.0 V DC (4.0–5.5 V allowed), 500 mA peak | Powers MCU, DSP, and LTE-M/GNSS cellular modem bursts via board headers. |
 | **IF-PMCS-04** | Battery Sensor | 100 kΩ / 100 kΩ Divider | nRF9151 DK SAADC Pin | GND | 2.5 V (0–3.0 V range), 25 µA | Continuous supply voltage monitoring on non-isolated digital side. |
-| **IF-PMCS-05** | Isolated Power Transfer | Primary 5 V (GND) | Isolated 5 V (AGND) | GND → AGND | 5 V to 5 V, 1 W max, ≥ 2 kV isolation | RECOM/Murata 3 kV-rated isolated DC-DC converter spanning the 6.3–8.0 mm PCB moat. |
-| **IF-PMCS-06** | Isolated SPI Bus | nRF9151 DK (GND) | 3× MCP3460R & 2× AD7352 (AGND) | GND ↔ AGND | SCK, MOSI, MISO, CS (≥ 2 kV iso) | Routed through ADuM-series digital isolators across PCB moat; handles level shifting if DK uses 1.8 V logic. |
-| **IF-PMCS-07** | Clean Analog 3.3 V (+3.3V_ANA) | PMCS LT3042 #1 (33 kΩ RSET) | 3× MCP3460R, AFE amps, AD7352 VDRIVE, Isolator Sec. | AGND | 3.3 V DC ±1%, 11.2 mA active, < 10 µV RMS | Post-regulated after LC Pi-filter; includes test jumper for independent bring-up. |
-| **IF-PMCS-08** | Clean Analog 2.5 V (+2.5V_ANA) | PMCS LT3042 #2 (25 kΩ RSET) | 2× AD7352 (VDD) | AGND | 2.5 V DC ±1%, ~20.8 mA active, < 10 µV RMS | Dedicated low-noise supply within AD7352 2.25–2.75 V VDD spec; includes test jumper. |
+| **IF-PMCS-05** | Isolated Power Transfer | Primary 5 V (GND) | Isolated 5 V (AGND) | GND → AGND | 5 V to 5 V, 1 W max, ≥ 2 kV isolation | RECOM 3 kV-rated isolated DC-DC converter spanning the 6.3–8.0 mm PCB moat. |
+| **IF-PMCS-06** | Isolated SPI Bus | nRF9151 DK (GND) | 3× MCP3460R & 2× AD7352 (AGND) | GND ↔ AGND | SCK, MOSI, MISO, CS (≥ 2 kV iso) | Routed through ADuM-series digital isolators across PCB moat. |
+| **IF-PMCS-07** | Clean Analog 3.3 V (+3.3V_ANA) | PMCS LT3042 #1 (33 kΩ RSET) | 3× MCP3460R, AFE amps, AD7352 VDRIVE, Isolator Sec. | AGND | 3.3 V DC ±1%, 11.2 mA active, < 10 µV RMS | Post-regulated after LC Pi-filter. |
+| **IF-PMCS-08** | Clean Analog 2.5 V (+2.5V_ANA) | PMCS LT3042 #2 (25 kΩ RSET) | 2× AD7352 (VDD) | AGND | 2.5 V DC ±1%, ~20.8 mA active, < 10 µV RMS | Dedicated low-noise supply within AD7352 2.25–2.75 V VDD spec. |
 | **IF-PMCS-9** | Status / Battery Health LEDs | nRF9151 DK GPIOs | External / Panel LEDs | GND | 1.8 V / 3.0 V logic, ~1–2 mA per LED | Power Status / Low-Battery LEDs (pulsed or press-to-test to protect power budget); isolated from AGND. |
 
 # Schematic / PCB / Flowchart
@@ -226,8 +225,8 @@ The photos attached below are rough schematics and designs of the PCB layout dev
 | 1×8 Pin Header (2.54 mm, Vertical) | J4 | Isolated analog power & SPI (DAQ_AFE) | 
 | 2×10 Pin Header (2.54 mm, Vertical) | J6 | Digital power, VBAT_MON, & SPI (nRF9151_DK) | 
 | SMBJ6.0A TVS Diode (SMB / DO-214AA) | D1 | Input surge & overvoltage clamping on +5V_IN |
-| RECOM RO-0505S / H Isolated DC-DC (1 W, SIP4) | PS2 | 5 V to 5 V galvanic power isolation (2 kV barrier) | 
-| Analog Devices ADuM141E1BRWZ (SOIC-16W) | U2 | 4-channel digital isolator for SPI across isolation moat | 
+| RECOM RO-0505S / H Isolated DC-DC (1 W, SIP4) | PS2 | 5 V to 5 V galvanic power isolation | 
+| Analog Devices ADuM141E1BRWZ (SOIC-16W) | U2 | Digital isolator for SPI across isolation moat | 
 | Analog Devices LT3042EMSE#PBF (MSOP-10-EP) | U3, U4 | Ultra-low-noise 200 mA LDOs (U3: 2.5 V, U4: 3.3 V) | 
 | 600 Ω @ 100 MHz Ferrite Bead (0805) | FB1 | High-frequency switching noise suppression (Pi-filter) | 
 | 47 µF Electrolytic Capacitor (Radial, 6.3 mm) | C1 | Bulk input energy storage & ripple damping | 
