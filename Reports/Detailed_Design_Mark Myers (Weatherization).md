@@ -58,7 +58,7 @@ Additionally, the enclosure will accommodate external antenna connections throug
 
 **3D Model of Custom Mechanical Components:**
 ![Weatherization BOM Enclosure Diagram](./Weatherization%20BOM%20Enclosure%20Diagram.png)
-*Will make further additions to 3D Model in Capstone.
+*Will make further additions to 3D Model in Capstone 2.
 **BOM:**
 
 
