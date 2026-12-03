@@ -262,7 +262,7 @@ Table References: [17]-[28]
 
 ## Bill of Materials
 
-Below is the complete Bill of Materials for the Power Management and Conditioning Subsystem (PMCS), split between. Prices reflect single-unit pre-tax distributor pricing; post-tax totals should include Tennessee combined sales tax (9.75% in Putnam County) and exclude shipping [11]-[28].
+Below is the complete Bill of Materials for the Power Management and Conditioning Subsystem (PMCS) [11]-[28].
 
 **BOM: Material Specifications**
 | Component | RefDes | Total Cost (US$) | Qty | Manufacturer | Part No. | Distributor | Distributor Part No. | Purchase URL |
@@ -482,6 +482,7 @@ Google Gemini was used during the preparation of this document to assist with or
 ---
 ### Design Reconfiguration Disclosure
 **Notice:** Following a late architecture revision to the Data Acquisition (DAQ) / Analog Front-End (AFE) subsystem, the isolated analog stage will now require new supply rails and reconfiguration. Because the PMCS schematic, PCB layout, and analysis documented were completed with a previous DAQ design; changes to the PMCS will be required.
-**Reconfiguration Plan (Winter Break – Early Capstone II):**
+
+**Reconfiguration Plan (Winter Break):**
 * **Planned Updates:** Over Winter Break the isolated power stage will be updated.
 * **Re-Verification Scope:** Once the DAQ subsystem locks its final voltage and current requirements, the PMCS power budget, thermal dissipation, autonomy math, BOM, and KiCad PCB will be updated.
