@@ -14,7 +14,7 @@ Overall, the PMCS is the foundation that supports the accuracy, safety, and fiel
 
 ---
 
-The Power Management and Conditioning Subsystem (PMCS) is controlled by specifications and constraints that support safe, low noise, and dependable operation of the TC-GFI across filed and laboratory conditions. These requirements come from physical and instrumentation noise limits, substation grounding and surge hazards, battery characteristics, subsystem prerequisites, regulatory standards, project budget, and customer constraints. 
+The Power Management and Conditioning Subsystem (PMCS) is controlled by specifications and constraints that support safe, low noise, and dependable operation of the TC-GFI across field and laboratory conditions. These requirements come from physical and instrumentation noise limits, substation grounding and surge hazards, battery characteristics, subsystem prerequisites, regulatory standards, project budget, and customer constraints. 
 
 **1. Power Subsystem Specifications (TCS-PS) and Rationale:**
 - TCS-PS1 (Local Power & Minimal Maintenance): The system shall be powered locally and require power system maintenance at a minimal (at most 4 battery changes per year).
@@ -57,7 +57,7 @@ The Power Management and Conditioning Subsystem (PMCS) is controlled by specific
     - Rationale: Establishes safe grounding/bonding, solar PV circuit protection, and low-voltage circuit segregation.
 - SRS-PMCS-008 (Pass-Through Solar Charging): The PMCS shall continue to supply regulated output rails without interruption or reset while the P110 solar panel recharges the battery pack.
     - Rationale: Prevents measurement gaps or telemetry dropouts during daytime solar recharging.
-- SRS-PMCS-009 (Subsystem Load Support): The PMCS shall support the load pulled by the Telecommunication, MCU, Microcontroller, and Data Acquisition systems.
+- SRS-PMCS-009 (Subsystem Load Support): The PMCS shall support the load pulled by the Telecommunication, Microcontroller, and Data Acquisition systems.
     - Rationale: Ensures all active subsystems receive required current without starving or overloading the power stage.
 
 **4. Power System Constraints:**
@@ -94,7 +94,7 @@ The PMCS for the TC-GFI delivers conditioned, galvanically isolated, and low noi
 **1. Architecture Strategy**
 To protect micro-volt telluric signals from the digital switching noise and prevent ground loops or Ground Potential Rise (GPR) near substation testing from inaccurate measurements. The PMCS will use a split system for the isolated analog front-end and the non-isolated digital/telemetry side.
 - **Energy Harvesting and Storage Front-End**: A Voltaic Systems P110 10 W / 6V solar panel feeds pass-through charging into a Voltaic Systems V75 "Always-On" lithium-ion power bank (20,100 mAh / 72 Wh) with built in BMS (IEC 62133 / UN 38.3). Using an "Always-On" pack such as the V75 prevents low current shut off during microamp/milliamp sleep windows while keeping the TC-GFI within budget and safety limits [11],[12],[4],[5].
-- **Primary Input Protection:** Power exits the V75's USB-A "Always-On" port using a 20 AWG bare-wire pigtail harness through a master toggle switch and a 2 A inline fuse into a 2-pin PCB screw terminal. Than into a SMBJ6.0A TVS diode for transient/surge clamping and bulk decoupling (47 µF electrolytic & 0.1 µF ceramic) to stabilize load steps and feed the non-isolated digital (GND) [15],[14],[13],[21],[20],[24],[27].
+- **Primary Input Protection:** Power exits the V75's USB-A "Always-On" port using a 20 AWG bare-wire pigtail harness through a master toggle switch and a 2 A inline fuse into a 2-pin PCB screw terminal. Then into a SMBJ6.0A TVS diode for transient/surge clamping and bulk decoupling (47 µF electrolytic & 0.1 µF ceramic) to stabilize load steps and feed the non-isolated digital (GND) [15],[14],[13],[21],[20],[24],[27].
 - **2 kV Galvanic Isolation Barrier:** A RECOM 1 W 5V-to-5V isolated DC-DC converter with a digital isolator across SPI signal lines establishes a 2 kV galvanic isolation barrier separating non-isolated (GND) from isolated analog (AGND) across a physical PCB slot sized using IPC-2221 and IEC 60664-1 [17],[18],[2],[3].
 - **Ultra-Low-Noise Analog Rail:** On the isolated AGND side, the 5 V rail passes through an LC Pi-filter (ferrite bead + 10 µF MLCC) into two parallel Analog Devices LT3042 ultra-low-noise, high-PSRR LDOs (< 10 µV RMS ripple) one with a 33 kΩ RSET resistor for the 3.3 V rail (MCP3460R ADCs, AFE, and isolator secondary) and one with a 25 kΩ RSET resistor for the 2.5 V rail (AD7352 ADCs) [23],[25],[19],[28],[31],[30].
 - **Battery / Supply:** A 100 kΩ / 100 kΩ resistor voltage divider will be used to scale the supply voltage into the nRF9151 SAADC input so the system can log battery health and detect low charge [11],[12],[29]-[31].
@@ -339,7 +339,7 @@ Inside the sealed ZQ-161407 polycarbonate enclosure under peak Tennessee summer 
 - **LT3042 #2 (+2.5V_ANA):** Supplies 20.8 mA active load (2× AD7352) + 2.0 mA quiescent current from the 5.0 V isolated rail:
   - P_D2 = (5.0 V - 2.5 V) × 0.0208 A + (5.0 V × 0.002 A) = 52.0 mW + 10.0 mW = 62.0 mW
   - T_J2 = 50 °C + (0.062 W × 41 °C/W) = 52.5 °C (72.5 °C safety margin)
-- **Isolated DC-DC Converter Derating:** Total isolated output load is 180.0 mW on a 1 W module, leaving 82% power headroom so the converter operates at an ambient temperature with zero forced airflow required.
+- **Isolated DC-DC Converter Derating:** Total isolated output load is 180.0 mW (worst case peak load) on a 1 W module, leaving 82% power headroom so the converter operates at an ambient temperature with zero forced airflow required.
 
 ---
 
@@ -351,7 +351,7 @@ Inside the sealed ZQ-161407 polycarbonate enclosure under peak Tennessee summer 
 - **TVS Diode Selection & Clamping (SMBJ6.0A, IEEE Std C62.41):** A 5.0 V TVS (SMBJ5.0A) sits too close to the V75's nominal 5.0–5.2 V bus and risks reverse-leakage current that wastes battery energy. Selecting the SMBJ6.0A (600 W peak rating) satisfies the protection window:
   - Vmax (5.2 V) < V (6.0 V) < Vmin (6.67 V) 
   - V_C = 10.3 V (at I = 58.3 A, 10/1000 µs surge) < Vmax of downstream regulators (20 V on LT3042), clamping transients before they damage electronics.
-- **Energy Storage Safety (SR-06, NEC Art. 706):** Using the Voltaic V75 pre-certified UL 2056, UL 1642, IEC 62133, and UN 38.3 cell and BMS protections (overcharge, over-discharge, short-circuit, and thermal cutoff), eliminating custom lithium-pack thermal runaway risk.
+- **Energy Storage Safety (SR-06, NEC Art. 706):** Using the Voltaic V75 pre-certified IEC 62133, UN 38.3, and FCC cell and BMS protections (overcharge, over-discharge, short-circuit, and thermal cutoff), eliminating custom lithium-pack thermal runaway risk.
 
 ---
 
@@ -374,9 +374,8 @@ Using the Voltaic V75 usable capacity E_batt = 72.36 Wh × 0.85 = 61.5 Wh and da
   - **Zero Solar Runtime:** T_batt,B = 61.5 Wh / 1.28 Wh/day = 48.0 days
   - **Winter Tradeoff:** Maintains a surplus even under heavy overcast skies (+1.32 Wh/day), loses only 5 × 1.28 = 6.4 Wh (10.4% of pack) across a 5-day freeze, and recovers in 6.4 / 14.97 = 0.4 clear winter days (< 1 day), comfortably satisfying the 90-day autonomy target (SR-04 / TCS-PS1).
     
-#### Cold-Weather BMS Boundary and UI Power Budget
+#### Cold-Weather BMS Boundary
 - **Sub-0 °C / Sub--15 °C Limits (TCS-WS2):** The V75 BMS blocks charging below 0 °C and halts discharge below -15 °C. While Cookeville rarely reaches -15 °C, the customer's extreme temperature spec extends to -30 °C. Documenting this identifies extreme sub -15 °C operation as a known commercial-pack limitation.
-- **Battery Monitoring & Status LEDs:** Because the V75 outputs a boost-regulated 5.0 V rail, the 100 kΩ / 100 kΩ divider (25 µA continuous draw) functions primarily as a brownout / cutoff detector (< 4.5 V) rather than state of charge. Driving the status LEDs from nRF9151 GPIOs on GND via a momentary press-to-test button.
 
 ---
 
