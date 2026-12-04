@@ -386,10 +386,10 @@ Using the Voltaic V75 usable capacity E_batt = 72.36 Wh × 0.85 = 61.5 Wh and da
 | **SR-01 (Regulation)** | ±2% DC tolerance | ±1.1% (LT3042 + 0.1% RSET) | **Pass** |
 | **SR-02 / TCS-PS4 (Noise)** | < 10 µV p-p ripple / < 10 µV RMS | 8.89 µV p-p ripple; 0.80 µV RMS noise | **Pass** |
 | **SR-03 (Isolation)** | ≥ 2 kV galvanic barrier | 3 kV DC-DC + 3.75 kVrms SPI iso + 6.3–8.0 mm moat | **Pass** |
-| **SR-04 / TCS-PS1 (Autonomy)** | ≥ 90 days unattended | Indefinite (90+ days) w/ P110 (10 W) in Case B (48 days zero-solar; 0.4 d freeze recovery) | **Pass (Case B)** |
+| **SR-04 / TCS-PS1 (Autonomy)** | ≥ 90 days unattended | Indefinite (90+ days) w/ P110 (10 W) in Case B (48 days zero-solar; 0.4 d freeze recovery) | **Pass** |
 | **SR-05 (Transients)** | < 5% (250 mV) sag on load steps | 128 mV (2.56%) sag with 47 µF bulk cap | **Pass** |
 | **SR-06 / TCS-PS2 (Safety/Surge)** | IEC 62133, UN 38.3, NEC, IEEE C62.41 | Certified V75 + 2 A fuse + SMBJ6.0A (V_C = 10.3 V) | **Pass** |
-| **TCS-WS2 (Thermal)** | -30 °C to +41 °C | PCB T_J ≤ 52.5 °C at 50 °C box; V75 stops charging at 0°C | **Conditional*** |
+| **TCS-WS2 (Thermal)** | -30 °C to +41 °C | PCB T_J ≤ 52.5 °C at 50 °C box | **Conditional*** |
 
 # **References**
 ---
