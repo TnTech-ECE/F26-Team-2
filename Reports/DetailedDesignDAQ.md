@@ -109,15 +109,15 @@ All of the active components must be powered which is the responsibility of the 
 Below is are some images of the CAD models (designed in SOLIDWORKS) of the electrodes. Each are $1/4"$ in diameter and $4"$ in length. Each are separated by $39.37"$ or 1m. Each is also implanted most of the way into the ground (1cm out of the ground).
 
 ![TC-GFI DAQ WYE Singular](Images/DAQ_WYE_singular.png)
-![TC-GFI DAQ WYE Top Down](Images\DAQ_WYE_topdown.png)
-![TC-GFI DAQ WYE 3/4](Images\DAQ_WYE_threefourths.png)
+![TC-GFI DAQ WYE Top Down](Images/DAQ_WYE_topdown.png)
+![TC-GFI DAQ WYE 3/4](Images/DAQ_WYE_threefourths.png)
 
 ## Buildable Schematic 
 Below is the full circuit schematic for each of the three phases ($an$, $bn$, $cn$). Note that UaS2 is used in the schematic for phase a and b and that UbS2 does not exist. This is intentional because phase b will use the AD7352 on the phase a path to conserve cost. The SPI and power connections are explained in *Interface with Other Subsystems*.
 
-![TC-GFI DAQ Schematic Phase a](Images\DAQ_Schematic_a.jpg)
-![TC-GFI DAQ Schematic Phase b](Images\DAQ_Schematic_b.jpg)
-![TC-GFI DAQ Schematic Phase c](Images\DAQ_Schematic_c.jpg)
+![TC-GFI DAQ Schematic Phase a](Images/DAQ_Schematic_a.jpg)
+![TC-GFI DAQ Schematic Phase b](Images/DAQ_Schematic_b.jpg)
+![TC-GFI DAQ Schematic Phase c](Images/DAQ_Schematic_c.jpg)
 
 At the left of every schematic is a screw terminal in which the wire for each phase will be put with the external electrode to the top lead and node $n$ to the bottom lead. Because these are in differential pairs, the wire length for the phase and its respective neutral path should measure the same length. The electrodes ought to be planted in accordance with the section *3D Model of Custom Mechanical Components* which defines the layout of the electrodes.
 
@@ -127,14 +127,14 @@ Unavailable, will be done over winter break/Capstone II.
 
 ## Flowchart
 
-![TC-GFI DAQ Flowchart Detailed](Images\DAQ_Flowchart_D.png)
+![TC-GFI DAQ Flowchart Detailed](Images/DAQ_Flowchart_D.png)
 
 Note that the filter is separated from the amplifier for clarity. The HV resistor is provided for a power dissipation path. The ground is for a voltage return path though not schematically accurate.
 
 
 ## Bill of Materials
 
-![DAQBoM](Images\DAQ_BoM.png)
+![DAQBoM](Images/DAQ_BoM.png)
 *Order Link shortened for size*
 
 ## Analysis
