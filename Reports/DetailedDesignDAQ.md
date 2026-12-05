@@ -108,7 +108,7 @@ All of the active components must be powered which is the responsibility of the 
 ## 3D Model of Custom Mechanical Components
 Below is are some images of the CAD models (designed in SOLIDWORKS) of the electrodes. Each are $1/4"$ in diameter and $4"$ in length. Each are separated by $39.37"$ or 1m. Each is also implanted most of the way into the ground (1cm out of the ground).
 
-![TC-GFI DAQ WYE Singular](Images\DAQ_WYE_singular.png)
+![TC-GFI DAQ WYE Singular](Images/DAQ_WYE_singular.png)
 ![TC-GFI DAQ WYE Top Down](Images\DAQ_WYE_topdown.png)
 ![TC-GFI DAQ WYE 3/4](Images\DAQ_WYE_threefourths.png)
 
