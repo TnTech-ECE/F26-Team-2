@@ -122,8 +122,16 @@ Below is the full circuit schematic for each of the three phases ($an$, $bn$, $c
 At the left of every schematic is a screw terminal in which the wire for each phase will be put with the external electrode to the top lead and node $n$ to the bottom lead. Because these are in differential pairs, the wire length for the phase and its respective neutral path should measure the same length. The electrodes ought to be planted in accordance with the section *3D Model of Custom Mechanical Components* which defines the layout of the electrodes.
 
 ## Printed Circuit Board Layout
+Below are the layers of the PCB designed for the DAQ. For power management see the power managemenet subsystem design docuent. THis is only representative for one phase as all the phases are identical.
 
-Unavailable, will be done over winter break/Capstone II.
+**Front Copper Layer**
+![DAQ PCB Front Copper](Images\DAQ-F_Cu.jpg)
+**Front Mask Layer**
+![DAQ PCB Front Mask](Images\DAQ-F_Mask.jpg)
+**Front Silkscreen Layer**
+![DAQ PCB Front Silkscreen](Images\DAQ-F_Silkscreen.jpg)
+**3D Rendering**
+![PCB](Images\DAQ_PCB.png)
 
 ## Flowchart
 
