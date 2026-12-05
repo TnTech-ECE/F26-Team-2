@@ -182,9 +182,11 @@ The expected power consumption of the AMC4330 is similar to the AMC3330 which pu
 
 ### Transfer Functions
 The total voltage range of the input is $0<V<500$, but this is separated into two different paths with the jump at $10\,\text{V}$. A transfer function of both paths will be provided. Let $V_{an}$ be the input and the voltage into the ADC be the output of the transfer function. That is,  
+
 $$
 \frac{V_{ADC}}{V_{an}}=H(s)=H_\Pi(s)H_f(s)
 $$
+
 Where $H_\Pi$ is the transfer function of the pi attenuator and $H_f$ is the transfer function of the filter.
 
 Firstly, the surge path only recieves a voltage range of 0 to 500 volts, but the main path already covers data in the $\le10\,\text{V}$ range, so the range for which the transfer function will be defined is $10\le V<500$. The two stages which contribute to tjh transfer function are the pi atteunator and the filtering/amplifying stage. The pi attenuator reduces the voltage by an attenuation factor of $A=1\times10^{3}\,\text{V/V}$. 
