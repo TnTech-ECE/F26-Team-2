@@ -125,13 +125,13 @@ At the left of every schematic is a screw terminal in which the wire for each ph
 Below are the layers of the PCB designed for the DAQ. For power management see the power managemenet subsystem design docuent. THis is only representative for one phase as all the phases are identical.
 
 **Front Copper Layer**
-![DAQ PCB Front Copper](Images\DAQ-F_Cu.jpg)
+![DAQ PCB Front Copper](Images/DAQ-F_Cu.jpg)
 **Front Mask Layer**
-![DAQ PCB Front Mask](Images\DAQ-F_Mask.jpg)
+![DAQ PCB Front Mask](Images/DAQ-F_Mask.jpg)
 **Front Silkscreen Layer**
-![DAQ PCB Front Silkscreen](Images\DAQ-F_Silkscreen.jpg)
+![DAQ PCB Front Silkscreen](Image/DAQ-F_Silkscreen.jpg)
 **3D Rendering**
-![PCB](Images\DAQ_PCB.png)
+![PCB](Images/DAQ_PCB.png)
 
 ## Flowchart
 
