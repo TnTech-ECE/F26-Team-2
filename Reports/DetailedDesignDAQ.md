@@ -190,49 +190,67 @@ $$
 Where $H_\Pi$ is the transfer function of the pi attenuator and $H_f$ is the transfer function of the filter.
 
 Firstly, the surge path only recieves a voltage range of 0 to 500 volts, but the main path already covers data in the $\le10\,\text{V}$ range, so the range for which the transfer function will be defined is $10\le V<500$. The two stages which contribute to tjh transfer function are the pi atteunator and the filtering/amplifying stage. The pi attenuator reduces the voltage by an attenuation factor of $A=1\times10^{3}\,\text{V/V}$. 
+
 $$
 H_\Pi(s)=10^{-3}
 $$
 
 The transfer function of a second order butterworth low pass filter is 
+
 $$
 H(s)=\frac{\omega_0^2}{s^2+\sqrt2\omega_0s+\omega_0^2}
 $$
+
 Texas Instruments, the manufacturer of the AMC3330 and the AMC4330, the two amplifiers used in this design, shows a circuit (which has been implemented in the schematics) used to make a douple pole low pass filter with butterworth coefficients [9]. This circuit has a mild approximation, but the produced transfer funciton of the surge amplifier, AMC3330 is:
+
 $$
 H_{f}(s)=\frac{-2.0512\omega_0^2}{s^2+1.4359\omega_0s+1.0256\omega_0^2}
 $$
+
 with the differential pair centered around the common mode voltage of 1.44. Combining the two and sustituting the values:
+
 $$
 H(s)=H_\Pi(s)H_f(s)=\frac{-1.822\times10^{9}}{s^{2}+1.353\times10^{6}s+0.911\times10^{12}}
 $$
+
 Since the amplifier has a common-mode voltage of $1.44\,\text{V}$, the output must be centered aruond this. The two output voltages with respect to the input are:
+
 $$
 V_{OUT+}(s)=1.44-\frac{0.911\times10^{9}}{s^{2}+1.353\times10^{6}s+0.911\times10^{12}}V_{an}(s)
 $$
+
 $$
 V_{OUT-}(s)=1.44+\frac{0.911\times10^{9}}{s^{2}+1.353\times10^{6}s+0.911\times10^{12}}V_{an}(s)
 $$
 
 For the main path, the transfer fucntion will be restricted to $0<V_{an}\le10$ for the reasons aforementioned. The attenuation factor of the main path differential pi attenuator is $A=10\,\text{V/V}$ thus
+
 $$
 H_\Pi(s)=\frac{1}{10}
 $$
+
 and the low pass filter is the same configuration but with a different frequency.
+
 $$
 H_{f}(s)=\frac{-2.0512\omega_0^2}{s^2+1.4359\omega_0s+1.0256\omega_0^2}
 $$
+
 Therefore the total transfer function is 
+
 $$
 H(s)=H_\Pi(s)H_f(s)=\frac{-1.822\times10^{9}}{s^{2}+1.353\times10^{5}s+0.911\times10^{10}}
 $$
+
 And the output voltages from the AMC4330 are
+
 $$
 V_{OUT+}(s)=-\frac{0.911\times10^{9}}{s^{2}+1.353\times10^{5}s+0.911\times10^{10}}V_{an}(s)
 $$
+
 $$
 V_{OUT-}(s)=\frac{0.911\times10^{9}}{s^{2}+1.353\times10^{5}s+0.911\times10^{10}}V_{an}(s)
 $$
+
 Notice for all four of the output functions that the output of the differential pair is inverted because of the selected circuit topology. The above functions and transfer functions show a very promising output considering the goals and specifications. There is implementation against aliasing while preserving accuracy, there is a high attenuation to preserve the electronics, and a well-fit cutoff frequency for measuring transients when necessary. Each component selected is fully capacble of handling the applied current and voltage and operating under the ascribed conditions. Each of the devices work very well under the alotted temperature with low noise and negligable drift. 
 
 By all the aforementioned information, this design is sufficient and surpassing the specification and constraints.
