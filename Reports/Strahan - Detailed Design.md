@@ -476,8 +476,8 @@ Google Gemini was used during the preparation of this document to assist with or
 
 ### Design Reconfiguration Disclosure
 ---
-**Notice:** Following a late architecture revision to the Data Acquisition (DAQ) / Analog Front-End (AFE) subsystem, the isolated analog stage will now require new supply rails and reconfiguration. Because the PMCS schematic, PCB layout, and analysis documented were completed with a previous DAQ design; changes to the PMCS will be required.
+**Notice:** Following a late architecture revision to the Data Acquisition (DAQ) / Analog Front-End (AFE) subsystem, the analog power distribution stage will require updated supply rails and reconfiguration. The revised DAQ architecture uses isolated amplifiers (AMC3330DWER and AMC4330D) and now requires a total of six 5 V, three 3.3 V, and three 2.5 V supply points with dedicated noise separation between the higher frequency surge path (one 5 V and the 2.5 V rail per line) and the low frequency telluric path. Because the PMCS schematic, PCB layout, BOM, and analyses documented in this report were completed using the prior DAQ, updates to the PMCS will be made before Capstone II. The primary energy storage, solar charging, overcurrent protection, and nRF9151 digital power stages remain unchanged.
 
-**Reconfiguration Plan (Winter Break):**
-* **Planned Updates:** Over Winter Break the isolated power stage will be updated.
-* **Re-Verification Scope:** Once the DAQ subsystem locks its final voltage and current requirements, the PMCS power budget, thermal dissipation, autonomy math, BOM, and KiCad PCB will be updated.
+**Reconfiguration Plan (Winter Break — Prior to Capstone II):**
+- **Planned Hardware Updates:** Re-evaluate the isolated power architecture to support the higher DAQ load, either upgrading the current 1 W RO-0505S/H isolated DC-DC converter to a 2 W–3 W unit or using DAQ isolated amplifiers for the galvanic isolation, add separate LC Pi-filtered 5 V distribution branches to isolate the high-frequency and low-frequency paths; and verify LT3042 LDO current for the 3.3 V and 2.5 V rails.
+- **Re-Verification Scope:** Once the DAQ/AFE subsystem locks final rail current draws and digital voltages, the PMCS power budget, thermal dissipation calculations, BOM, KiCad schematic/PCB layout, and Capstone II plan will be updated and re-checked prior to part ordering.
